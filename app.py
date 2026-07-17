@@ -129,6 +129,60 @@ if "inject_anomaly" not in st.session_state:
 if "current_event" not in st.session_state:
     st.session_state.current_event = "Normal Traffic"
 
+if "cluster_nodes" not in st.session_state:
+    st.session_state.cluster_nodes = [
+        {"name": "Node 1", "capacity": 4000, "assigned_requests": 0.0, "cpu": 0.0, "memory": 0.0, "status": "Healthy"},
+        {"name": "Node 2", "capacity": 4000, "assigned_requests": 0.0, "cpu": 0.0, "memory": 0.0, "status": "Healthy"},
+        {"name": "Node 3", "capacity": 4000, "assigned_requests": 0.0, "cpu": 0.0, "memory": 0.0, "status": "Healthy"},
+    ]
+
+if "low_demand_count" not in st.session_state:
+    st.session_state.low_demand_count = 0
+
+if "system_logs" not in st.session_state:
+    st.session_state.system_logs = []
+
+
+def add_system_log(message):
+    entry = f"{datetime.now().strftime('%H:%M:%S')} — {message}"
+    if not st.session_state.system_logs or st.session_state.system_logs[-1] != entry:
+        st.session_state.system_logs.append(entry)
+    st.session_state.system_logs = st.session_state.system_logs[-50:]
+
+
+def classify_node_status(cpu, memory):
+    if cpu >= 90 or memory >= 90:
+        return "Overloaded"
+    if cpu >= 70 or memory >= 70:
+        return "Moderate"
+    return "Healthy"
+
+
+def distribute_workload(nodes, total_requests):
+    distributed = [dict(node) for node in nodes]
+    if not distributed:
+        return [], 0.0, 0.0
+
+    scores = []
+    for node in distributed:
+        score = (max(5.0, 100.0 - float(node.get("cpu", 0))) * 0.6
+                 + max(5.0, 100.0 - float(node.get("memory", 0))) * 0.4)
+        scores.append(score)
+
+    total_score = sum(scores) or len(distributed)
+    for node, score in zip(distributed, scores):
+        share = score / total_score
+        assigned = total_requests * share
+        utilization = assigned / max(float(node["capacity"]), 1.0)
+        node["assigned_requests"] = round(assigned, 2)
+        node["cpu"] = round(min(100.0, 18 + utilization * 82), 2)
+        node["memory"] = round(min(100.0, 28 + utilization * 68), 2)
+        node["status"] = classify_node_status(node["cpu"], node["memory"])
+
+    avg_cpu = float(np.mean([n["cpu"] for n in distributed]))
+    avg_memory = float(np.mean([n["memory"] for n in distributed]))
+    return distributed, avg_cpu, avg_memory
+
 
 # --------------------------------------------------
 # Control buttons
@@ -142,6 +196,7 @@ with button_col1:
     ):
         st.session_state.active_users += 5000
         st.session_state.current_event = "Result-Day Spike"
+        add_system_log("Expected result-day traffic surge triggered.")
 
 with button_col2:
     if st.button(
@@ -150,6 +205,7 @@ with button_col2:
     ):
         st.session_state.inject_anomaly = True
         st.session_state.current_event = "System Anomaly"
+        add_system_log("Unexpected system anomaly simulation triggered.")
 
 with button_col3:
     if st.button(
@@ -160,6 +216,12 @@ with button_col3:
         st.session_state.history = []
         st.session_state.inject_anomaly = False
         st.session_state.current_event = "Normal Traffic"
+        st.session_state.low_demand_count = 0
+        st.session_state.system_logs = []
+        st.session_state.cluster_nodes = [
+            {"name": f"Node {i}", "capacity": 4000, "assigned_requests": 0.0, "cpu": 0.0, "memory": 0.0, "status": "Healthy"}
+            for i in range(1, 4)
+        ]
         st.rerun()
 
 
@@ -327,6 +389,7 @@ if st.session_state.current_event == "Result-Day Spike":
 # AI Decision Engine
 # --------------------------------------------------
 risk_score = 0
+decision_reasons = []
 
 if cpu_usage >= 85:
     risk_score += 30
@@ -388,6 +451,67 @@ if anomaly_detected:
         "Investigate the affected resources before scaling."
     )
 
+if not decision_reasons:
+    decision_reasons.append("All monitored values are within normal limits.")
+
+
+# --------------------------------------------------
+# Cluster workload distribution and autoscaling
+# --------------------------------------------------
+pre_nodes, before_avg_cpu, before_avg_memory = distribute_workload(
+    st.session_state.cluster_nodes, predicted_request_rate
+)
+before_capacity = sum(node["capacity"] for node in pre_nodes)
+scale_action = "No scaling action"
+scale_explanation = "Current capacity is sufficient."
+
+needs_scale_up = (
+    not anomaly_detected
+    and (
+        predicted_request_rate > before_capacity * 0.85
+        or before_avg_cpu >= 80
+        or risk_level == "HIGH"
+    )
+)
+
+if needs_scale_up:
+    node_name = f"Node {len(st.session_state.cluster_nodes) + 1}"
+    st.session_state.cluster_nodes.append(
+        {"name": node_name, "capacity": 4000, "assigned_requests": 0.0, "cpu": 0.0, "memory": 0.0, "status": "Healthy"}
+    )
+    st.session_state.low_demand_count = 0
+    scale_action = f"Scale Up: Added {node_name}"
+    scale_explanation = "Predicted demand or utilization exceeded the safe threshold."
+    add_system_log(f"{node_name} added and workload redistributed.")
+elif (
+    risk_level == "LOW"
+    and predicted_request_rate < before_capacity * 0.35
+    and len(st.session_state.cluster_nodes) > 2
+):
+    st.session_state.low_demand_count += 1
+    if st.session_state.low_demand_count >= 5:
+        removed = min(st.session_state.cluster_nodes, key=lambda n: n.get("assigned_requests", 0))
+        st.session_state.cluster_nodes = [n for n in st.session_state.cluster_nodes if n["name"] != removed["name"]]
+        st.session_state.low_demand_count = 0
+        scale_action = f"Scale Down: Removed {removed['name']}"
+        scale_explanation = "Demand stayed low for five consecutive readings."
+        add_system_log(f"{removed['name']} removed after sustained low demand.")
+    else:
+        scale_action = "Monitoring for Scale Down"
+        scale_explanation = f"Low-demand reading {st.session_state.low_demand_count}/5."
+else:
+    st.session_state.low_demand_count = 0
+
+post_nodes, after_avg_cpu, after_avg_memory = distribute_workload(
+    st.session_state.cluster_nodes, predicted_request_rate
+)
+st.session_state.cluster_nodes = post_nodes
+after_capacity = sum(node["capacity"] for node in post_nodes)
+
+if anomaly_detected:
+    scale_action = "Autoscaling Paused"
+    scale_explanation = "Anomaly investigation is prioritized before changing capacity."
+    add_system_log("Autoscaling paused because an anomaly was detected.")
 
 # --------------------------------------------------
 # Save current reading
@@ -396,6 +520,10 @@ current_reading["Risk Score"] = risk_score
 current_reading["Risk Level"] = risk_level
 current_reading["Recommendation"] = recommendation
 current_reading["Anomaly"] = 1 if anomaly_detected else 0
+current_reading["Active Nodes"] = len(post_nodes)
+current_reading["Cluster Capacity"] = after_capacity
+current_reading["Average Node CPU"] = round(after_avg_cpu, 2)
+current_reading["Scaling Action"] = scale_action
 
 st.session_state.history.append(current_reading)
 st.session_state.history = st.session_state.history[-120:]
@@ -421,7 +549,7 @@ row2_col1, row2_col2, row2_col3, row2_col4 = st.columns(4)
 row2_col1.metric("CPU Usage", f"{cpu_usage:.1f}%")
 row2_col2.metric("Memory Usage", f"{memory_usage:.1f}%")
 row2_col3.metric("Response Time", f"{response_time:.2f}s")
-row2_col4.metric("Prediction Trend", prediction_direction)
+row2_col4.metric("Active Nodes", len(post_nodes))
 
 
 # --------------------------------------------------
@@ -504,6 +632,57 @@ else:
 
 
 # --------------------------------------------------
+# Decision explanation
+# --------------------------------------------------
+st.subheader("Why This Decision Was Made")
+for reason in decision_reasons:
+    st.write(f"• {reason}")
+
+# --------------------------------------------------
+# Cluster workload distribution and autoscaling
+# --------------------------------------------------
+st.subheader("Cluster Workload Distribution & Autoscaling")
+
+auto_col1, auto_col2, auto_col3 = st.columns(3)
+auto_col1.metric("Scaling Action", scale_action)
+auto_col2.metric(
+    "Cluster Capacity",
+    f"{after_capacity:,.0f}/min",
+    delta=f"{after_capacity - before_capacity:+,.0f}",
+)
+auto_col3.metric(
+    "Average Node CPU",
+    f"{after_avg_cpu:.1f}%",
+    delta=f"{after_avg_cpu - before_avg_cpu:+.1f}%",
+    delta_color="inverse",
+)
+st.write(scale_explanation)
+
+comparison_data = pd.DataFrame({
+    "State": ["Before Optimization", "After Optimization"],
+    "Active Nodes": [len(pre_nodes), len(post_nodes)],
+    "Total Capacity": [before_capacity, after_capacity],
+    "Average CPU": [round(before_avg_cpu, 2), round(after_avg_cpu, 2)],
+    "Average Memory": [round(before_avg_memory, 2), round(after_avg_memory, 2)],
+})
+st.dataframe(comparison_data, use_container_width=True, hide_index=True)
+
+node_data = pd.DataFrame(post_nodes).rename(columns={
+    "name": "Node",
+    "capacity": "Capacity",
+    "assigned_requests": "Assigned Requests",
+    "cpu": "CPU Usage",
+    "memory": "Memory Usage",
+    "status": "Status",
+})
+st.dataframe(
+    node_data[["Node", "Assigned Requests", "Capacity", "CPU Usage", "Memory Usage", "Status"]],
+    use_container_width=True,
+    hide_index=True,
+)
+st.bar_chart(node_data, x="Node", y="Assigned Requests")
+
+# --------------------------------------------------
 # Charts
 # --------------------------------------------------
 st.subheader("Current vs Predicted Request Rate")
@@ -551,6 +730,8 @@ visible_columns = [
     "Response Time",
     "Risk Score",
     "Risk Level",
+    "Active Nodes",
+    "Scaling Action",
     "Recommendation",
     "Anomaly",
 ]
@@ -561,6 +742,16 @@ st.dataframe(
     hide_index=True,
 )
 
+
+# --------------------------------------------------
+# System event log
+# --------------------------------------------------
+st.subheader("System Event Log")
+if st.session_state.system_logs:
+    for log_entry in reversed(st.session_state.system_logs[-10:]):
+        st.write(log_entry)
+else:
+    st.info("No system actions recorded yet.")
 
 # Return one-time event label to normal after recording it.
 st.session_state.current_event = "Normal Traffic"
