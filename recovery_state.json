@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "saved_at": 1784290916.405225,
+  "cluster_nodes": [
+    {
+      "name": "Node 2",
+      "capacity": 4000,
+      "assigned_requests": 1392.5,
+      "cpu": 46.55,
+      "memory": 51.67,
+      "status": "Healthy",
+      "last_heartbeat": 1784290916.3981335,
+      "health_score": 56.31
+    },
+    {
+      "name": "Node 3",
+      "capacity": 4000,
+      "assigned_requests": 1392.5,
+      "cpu": 46.55,
+      "memory": 51.67,
+      "status": "Healthy",
+      "last_heartbeat": 1784290916.3981335,
+      "health_score": 56.31
+    }
+  ],
+  "last_committed_nodes": [
+    {
+      "name": "Node 2",
+      "capacity": 4000,
+      "assigned_requests": 1392.5,
+      "cpu": 46.55,
+      "memory": 51.67,
+      "status": "Healthy",
+      "last_heartbeat": 1784290904.674847,
+      "health_score": 56.31
+    },
+    {
+      "name": "Node 3",
+      "capacity": 4000,
+      "assigned_requests": 1392.5,
+      "cpu": 46.55,
+      "memory": 51.67,
+      "status": "Healthy",
+      "last_heartbeat": 1784290904.674847,
+      "health_score": 56.31
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snapshot-1784290904681",
+      "timestamp": 1784290904.6817617,
+      "time": "18:21:44",
+      "reason": "Demand remained low for the configured observation window.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 1",
+          "capacity": 4000,
+          "assigned_requests": 928.33,
+          "cpu": 37.03,
+          "memory": 43.78,
+          "status": "Healthy",
+          "last_heartbeat": 1784290904.674847,
+          "health_score": 64.31
+        },
+        {
+          "name": "Node 2",
+          "capacity": 4000,
+          "assigned_requests": 928.33,
+          "cpu": 37.03,
+          "memory": 43.78,
+          "status": "Healthy",
+          "last_heartbeat": 1784290904.674847,
+          "health_score": 64.31
+        },
+        {
+          "name": "Node 3",
+          "capacity": 4000,
+          "assigned_requests": 928.33,
+          "cpu": 37.03,
+          "memory": 43.78,
+          "status": "Healthy",
+          "last_heartbeat": 1784290904.674847,
+          "health_score": 64.31
+        }
+      ],
+      "last_scale_time": 0.0,
+      "low_demand_count": 5
+    }
+  ],
+  "system_logs": [
+    {
+      "time": "18:21:44",
+      "timestamp": 1784290904.681974,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "18:21:44",
+      "timestamp": 1784290904.6825628,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    }
+  ],
+  "last_scale_time": 1784290904.6824434,
+  "low_demand_count": 0
+}
