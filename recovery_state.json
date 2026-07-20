@@ -1,55 +1,55 @@
 {
   "version": 1,
-  "saved_at": 1784290916.405225,
+  "saved_at": 1784578239.0638156,
   "cluster_nodes": [
     {
       "name": "Node 2",
       "capacity": 4000,
-      "assigned_requests": 1392.5,
-      "cpu": 46.55,
-      "memory": 51.67,
+      "assigned_requests": 1447.5,
+      "cpu": 47.67,
+      "memory": 52.61,
       "status": "Healthy",
-      "last_heartbeat": 1784290916.3981335,
-      "health_score": 56.31
+      "last_heartbeat": 1784578238.8130689,
+      "health_score": 55.37
     },
     {
       "name": "Node 3",
       "capacity": 4000,
-      "assigned_requests": 1392.5,
-      "cpu": 46.55,
-      "memory": 51.67,
+      "assigned_requests": 1447.5,
+      "cpu": 47.67,
+      "memory": 52.61,
       "status": "Healthy",
-      "last_heartbeat": 1784290916.3981335,
-      "health_score": 56.31
+      "last_heartbeat": 1784578238.8130689,
+      "health_score": 55.37
     }
   ],
   "last_committed_nodes": [
     {
       "name": "Node 2",
       "capacity": 4000,
-      "assigned_requests": 1392.5,
-      "cpu": 46.55,
-      "memory": 51.67,
-      "status": "Healthy",
-      "last_heartbeat": 1784290904.674847,
-      "health_score": 56.31
+      "assigned_requests": 4255.0,
+      "cpu": 100.0,
+      "memory": 100.0,
+      "status": "Overloaded",
+      "last_heartbeat": 1784578232.228038,
+      "health_score": 0.0
     },
     {
       "name": "Node 3",
       "capacity": 4000,
-      "assigned_requests": 1392.5,
-      "cpu": 46.55,
-      "memory": 51.67,
-      "status": "Healthy",
-      "last_heartbeat": 1784290904.674847,
-      "health_score": 56.31
+      "assigned_requests": 4255.0,
+      "cpu": 100.0,
+      "memory": 100.0,
+      "status": "Overloaded",
+      "last_heartbeat": 1784578232.228038,
+      "health_score": 0.0
     }
   ],
   "snapshots": [
     {
-      "id": "snapshot-1784290904681",
-      "timestamp": 1784290904.6817617,
-      "time": "18:21:44",
+      "id": "snapshot-1784578213563",
+      "timestamp": 1784578213.563824,
+      "time": "02:10:13",
       "reason": "Demand remained low for the configured observation window.",
       "action": "scale_down",
       "nodes": [
@@ -60,7 +60,7 @@
           "cpu": 37.03,
           "memory": 43.78,
           "status": "Healthy",
-          "last_heartbeat": 1784290904.674847,
+          "last_heartbeat": 1784578213.5546834,
           "health_score": 64.31
         },
         {
@@ -70,7 +70,7 @@
           "cpu": 37.03,
           "memory": 43.78,
           "status": "Healthy",
-          "last_heartbeat": 1784290904.674847,
+          "last_heartbeat": 1784578213.5546834,
           "health_score": 64.31
         },
         {
@@ -80,30 +80,89 @@
           "cpu": 37.03,
           "memory": 43.78,
           "status": "Healthy",
-          "last_heartbeat": 1784290904.674847,
+          "last_heartbeat": 1784578213.5546834,
           "health_score": 64.31
         }
       ],
       "last_scale_time": 0.0,
       "low_demand_count": 5
+    },
+    {
+      "id": "snapshot-1784578232238",
+      "timestamp": 1784578232.238448,
+      "time": "02:10:32",
+      "reason": "Predicted demand or utilization exceeded the safe threshold.",
+      "action": "scale_up",
+      "nodes": [
+        {
+          "name": "Node 2",
+          "capacity": 4000,
+          "assigned_requests": 4255.0,
+          "cpu": 100.0,
+          "memory": 100.0,
+          "status": "Overloaded",
+          "last_heartbeat": 1784578232.228038,
+          "health_score": 0.0
+        },
+        {
+          "name": "Node 3",
+          "capacity": 4000,
+          "assigned_requests": 4255.0,
+          "cpu": 100.0,
+          "memory": 100.0,
+          "status": "Overloaded",
+          "last_heartbeat": 1784578232.228038,
+          "health_score": 0.0
+        }
+      ],
+      "last_scale_time": 1784578213.5645144,
+      "low_demand_count": 0
     }
   ],
   "system_logs": [
     {
-      "time": "18:21:44",
-      "timestamp": 1784290904.681974,
+      "time": "02:10:13",
+      "timestamp": 1784578213.5640333,
       "initiator": "System",
       "result": "Started",
       "message": "Scaling transaction started: scale_down. Snapshot created."
     },
     {
-      "time": "18:21:44",
-      "timestamp": 1784290904.6825628,
+      "time": "02:10:13",
+      "timestamp": 1784578213.5646305,
       "initiator": "System",
       "result": "Committed",
       "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "02:10:32",
+      "timestamp": 1784578232.2270288,
+      "initiator": "Operator",
+      "result": "Info",
+      "message": "Unexpected system anomaly simulation triggered."
+    },
+    {
+      "time": "02:10:32",
+      "timestamp": 1784578232.238662,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "02:10:32",
+      "timestamp": 1784578232.2395196,
+      "initiator": "Recovery Layer",
+      "result": "Rollback",
+      "message": "Automatic rollback after failed post-scaling validation."
+    },
+    {
+      "time": "02:10:32",
+      "timestamp": 1784578232.247296,
+      "initiator": "System",
+      "result": "Rolled Back",
+      "message": "Transaction rolled back: At least one node remains critically overloaded."
     }
   ],
-  "last_scale_time": 1784290904.6824434,
+  "last_scale_time": 1784578213.5645144,
   "low_demand_count": 0
 }
