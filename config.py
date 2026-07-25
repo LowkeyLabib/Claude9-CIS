@@ -14,7 +14,7 @@ PAGE_CONFIG = {
 
 APP_TITLE = "Claude9 Cluster Intelligence System"
 APP_CAPTION = (
-    "AI-assisted workload prediction, anomaly detection, guarded autoscaling, "
+    "AI-assisted workload prediction, forecast verification, guarded autoscaling, "
     "fault recovery, transactional rollback, and persistent recovery state."
 )
 
@@ -29,6 +29,18 @@ SAFETY_CONFIG = {
     "max_snapshot_history": 8,
     "max_log_entries": 100,
     "low_demand_readings_for_scale_down": 5,
+}
+
+# Forecast Scorecard & Scaling Guard challenge policy.
+FORECAST_GUARD_CONFIG = {
+    "min_verified_forecasts": 5,
+    # Accuracy bands used to decide how much autonomous authority the
+    # forecasting model receives after the initial five verifications.
+    "assisted_mode_threshold": 75.0,
+    "trust_threshold": 85.0,
+    "rolling_window": 20,
+    "scaling_guard_cooldown_seconds": 20,
+    "max_blocked_actions": 100,
 }
 
 HISTORY_LIMIT = 120

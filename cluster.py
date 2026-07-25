@@ -82,7 +82,7 @@ def refresh_heartbeats(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def distribute_workload(
     nodes: list[dict[str, Any]], total_requests: float
 ) -> tuple[list[dict[str, Any]], float, float]:
-    """Distribute predicted requests using CPU/memory-aware weights."""
+    """Distribute requests using bounded CPU/memory-aware balancing weights."""
     distributed = [sanitize_node(node) for node in nodes]
     if not distributed:
         return [], 0.0, 0.0
@@ -106,17 +106,27 @@ def distribute_workload(
     if not active_nodes:
         return distributed, 0.0, 0.0
 
-    scores: list[float] = []
+    # Use CPU/memory headroom as a balancing signal, but bound how much any
+    # single node can dominate. Without this bound, a freshly provisioned node
+    # (0% CPU/memory) can receive nearly the entire workload while older nodes
+    # are busy, causing the post-scaling validation to fail immediately.
+    raw_scores: list[float] = []
     for node in active_nodes:
         score = (
             max(5.0, 100.0 - float(node.get("cpu", 0))) * 0.6
             + max(5.0, 100.0 - float(node.get("memory", 0))) * 0.4
         )
-        scores.append(score)
+        raw_scores.append(score)
 
-    total_score = sum(scores) or float(len(active_nodes))
-    for node, score in zip(active_nodes, scores):
-        assigned = total_requests * (score / total_score)
+    mean_score = float(np.mean(raw_scores)) if raw_scores else 1.0
+    bounded_weights = [
+        float(np.clip(score / max(mean_score, 1.0), 0.85, 1.15))
+        for score in raw_scores
+    ]
+    total_weight = sum(bounded_weights) or float(len(active_nodes))
+
+    for node, weight in zip(active_nodes, bounded_weights):
+        assigned = total_requests * (weight / total_weight)
         utilization = assigned / max(float(node["capacity"]), 1.0)
         node["assigned_requests"] = round(assigned, 2)
         node["cpu"] = round(min(100.0, 18 + utilization * 82), 2)

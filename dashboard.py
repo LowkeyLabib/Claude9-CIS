@@ -5,8 +5,17 @@ from typing import Any, MutableMapping
 import pandas as pd
 import streamlit as st
 
-from cluster import cooldown_remaining
-from config import ANOMALY_BASELINE_READINGS, RECOVERY_FILE, SAFETY_CONFIG
+from config import (
+    ANOMALY_BASELINE_READINGS,
+    FORECAST_GUARD_CONFIG,
+    RECOVERY_FILE,
+    SAFETY_CONFIG,
+)
+from forecast_scorecard_guard import (
+    get_forecast_guard_summary,
+    get_forecast_scorecard_data,
+    get_scaling_guard_status,
+)
 from recovery import restore_snapshot
 from state import reset_application_state
 from utils import add_system_log, utc_timestamp
@@ -123,7 +132,7 @@ def render_dashboard(
     with safety_tab:
         _render_safety(state)
     with model_tab:
-        _render_models(prediction, anomaly, data)
+        _render_models(state, prediction, anomaly, data)
     with logs_tab:
         _render_logs(state)
 
@@ -178,7 +187,41 @@ def _render_overview(
         "Cluster Capacity",
         f"{scaling['after_capacity']:,.0f}/min",
     )
-    st.caption(scaling["scale_explanation"])
+
+    st.markdown("**Action Reason**")
+    st.info(scaling["action_reason"])
+    if scaling["scale_explanation"] != scaling["action_reason"]:
+        st.caption(scaling["scale_explanation"])
+
+    forecast_summary = get_forecast_guard_summary(state)
+    st.subheader("Forecast Scorecard & Scaling Guard")
+    forecast_cols = st.columns(4)
+    accuracy = forecast_summary["rolling_accuracy"]
+    forecast_cols[0].metric(
+        "Forecast Accuracy",
+        "Collecting" if accuracy is None else f"{accuracy:.2f}%",
+    )
+    forecast_cols[1].metric(
+        "Verified Forecasts",
+        forecast_summary["initial_verification_progress"],
+    )
+    forecast_cols[2].metric(
+        "Forecast Trust",
+        forecast_summary["trust_status"],
+    )
+    forecast_cols[3].metric(
+        "AI Autonomy",
+        forecast_summary["autonomy_level"].replace("_", " "),
+    )
+
+    guard = forecast_summary["scaling_guard"]
+    if guard["active"]:
+        st.warning(
+            f"Scaling Guard ACTIVE — {guard['remaining_seconds']:.0f}s remaining "
+            f"after {guard['last_scale_action']}."
+        )
+    else:
+        st.success("Scaling Guard CLEAR — a new scale-up/down action may execute.")
 
     with st.expander("Decision explanation", expanded=True):
         for reason in risk["decision_reasons"]:
@@ -298,6 +341,21 @@ def _render_safety(state: MutableMapping[str, Any]) -> None:
                 "Avoids premature capacity removal",
             ],
             [
+                "Challenge scaling guard",
+                f"{FORECAST_GUARD_CONFIG['scaling_guard_cooldown_seconds']}s",
+                "Blocks rapid repeated or reversing scale actions",
+            ],
+            [
+                "Assisted-mode threshold",
+                f"{FORECAST_GUARD_CONFIG['assisted_mode_threshold']:.0f}%",
+                "Keeps forecasts advisory while confidence is moderate",
+            ],
+            [
+                "Autonomous-mode threshold",
+                f"{FORECAST_GUARD_CONFIG['trust_threshold']:.0f}%",
+                "Allows trusted forecasts to trigger predictive scaling",
+            ],
+            [
                 "Heartbeat timeout",
                 f"{SAFETY_CONFIG['heartbeat_timeout_seconds']}s",
                 "Detects failed or unreachable nodes",
@@ -318,20 +376,57 @@ def _render_safety(state: MutableMapping[str, Any]) -> None:
         language="text",
     )
 
+    guard_status = get_scaling_guard_status(state)
     safety_cols = st.columns(4)
     safety_cols[0].metric(
         "Autoscaling",
         "Enabled" if state["autoscaling_enabled"] else "Disabled",
     )
     safety_cols[1].metric(
-        "Cooldown Remaining",
-        f"{cooldown_remaining(state, 'scale_up'):.0f}s",
+        "Scaling Guard",
+        guard_status["status"],
+        delta=(
+            f"{guard_status['remaining_seconds']:.0f}s remaining"
+            if guard_status["active"]
+            else None
+        ),
     )
     safety_cols[2].metric("Snapshots", len(state["cluster_snapshots"]))
     safety_cols[3].metric(
-        "Validation Failures",
-        state["consecutive_validation_failures"],
+        "Blocked Actions",
+        guard_status["blocked_action_count"],
     )
+
+    st.subheader("Scaling Guard — Blocked Actions")
+    blocked_actions = state.get("blocked_scaling_actions", [])
+    if blocked_actions:
+        blocked_frame = pd.DataFrame(blocked_actions)
+        visible_blocked = blocked_frame[
+            [
+                "time",
+                "attempted_action",
+                "result",
+                "block_type",
+                "reason",
+                "remaining_seconds",
+            ]
+        ].rename(
+            columns={
+                "time": "Time",
+                "attempted_action": "Attempt",
+                "result": "Result",
+                "block_type": "Blocked By",
+                "reason": "Reason",
+                "remaining_seconds": "Guard Remaining (s)",
+            }
+        )
+        st.dataframe(
+            visible_blocked.iloc[::-1].head(20),
+            width="stretch",
+            hide_index=True,
+        )
+    else:
+        st.info("No scaling actions have been blocked yet.")
 
     if state["pending_transaction"]:
         st.json(state["pending_transaction"])
@@ -340,12 +435,14 @@ def _render_safety(state: MutableMapping[str, Any]) -> None:
 
     st.subheader("Persistent Recovery")
     st.write(
-        "The last committed cluster state, snapshots, cooldown state, and audit logs are saved "
+        "The last committed cluster state, snapshots, forecast scorecard history, "
+        "forecast trust state, scaling-guard history, and audit logs are saved "
         "atomically to `recovery_state.json`. On restart, the app validates and restores that state."
     )
 
 
 def _render_models(
+    state: MutableMapping[str, Any],
     prediction: dict[str, Any],
     anomaly: dict[str, Any],
     data: pd.DataFrame,
@@ -359,6 +456,68 @@ def _render_models(
         f"{prediction['predicted_request_rate']:,}/min",
     )
     prediction_cols[2].metric("Trend", prediction["prediction_direction"])
+
+    st.subheader("Forecast Scorecard")
+    summary = get_forecast_guard_summary(state)
+    score_cols = st.columns(4)
+    score_cols[0].metric(
+        "Rolling Accuracy",
+        (
+            "Collecting"
+            if summary["rolling_accuracy"] is None
+            else f"{summary['rolling_accuracy']:.2f}%"
+        ),
+    )
+    score_cols[1].metric(
+        "Mean Absolute Error",
+        (
+            "Collecting"
+            if summary["mean_absolute_error"] is None
+            else f"{summary['mean_absolute_error']:,.0f} req/min"
+        ),
+    )
+    score_cols[2].metric(
+        "Verified",
+        summary["initial_verification_progress"],
+    )
+    score_cols[3].metric(
+        "AI Autonomy",
+        summary["autonomy_level"].replace("_", " "),
+    )
+
+    if summary["trust_status"] == "UNVERIFIED":
+        st.info(
+            "The first five forecasts are verification-only. Claude9 stays in SAFE MODE; "
+            "forecast-driven scaling is advisory while reactive scaling from actual metrics remains active."
+        )
+    elif summary["autonomy_level"] == "AUTONOMOUS_MODE":
+        st.success(
+            f"Claude9 is in AUTONOMOUS MODE because rolling forecast accuracy is at or above "
+            f"{summary['trust_threshold']:.0f}%. Trusted forecasts may trigger predictive scaling."
+        )
+    elif summary["autonomy_level"] == "ASSISTED_MODE":
+        st.warning(
+            f"Claude9 is in ASSISTED MODE. Forecast accuracy is between "
+            f"{summary['assisted_mode_threshold']:.0f}% and {summary['trust_threshold']:.0f}%; "
+            "predictions remain active as recommendations, while reactive scaling continues autonomously."
+        )
+    else:
+        st.warning(
+            f"Claude9 is in SAFE MODE because rolling forecast accuracy is below "
+            f"{summary['assisted_mode_threshold']:.0f}%. Forecasts keep running and being scored, "
+            "but only actual-metric reactive scaling may execute automatically."
+        )
+
+    scorecard_rows = get_forecast_scorecard_data(state)
+    if scorecard_rows:
+        scorecard_frame = pd.DataFrame(scorecard_rows)
+        st.dataframe(
+            scorecard_frame.iloc[::-1].head(20),
+            width="stretch",
+            hide_index=True,
+        )
+    else:
+        st.info("Waiting for the first forecast to be verified by the next actual reading.")
 
     st.subheader("Isolation Forest Anomaly Detection")
     anomaly_status = anomaly["anomaly_status"]
@@ -394,6 +553,11 @@ def _render_models(
         "Offline Nodes",
         "Scaling Action",
         "Transaction Status",
+        "Forecast Trust",
+        "AI Autonomy",
+        "Predictive Ops",
+        "Forecast Accuracy",
+        "Action Reason",
         "Anomaly",
     ]
     st.subheader("Recent Readings")

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, MutableMapping
 
 from cluster import default_cluster_nodes, sanitize_node
-from config import RECOVERY_FILE, SAFETY_CONFIG
+from config import FORECAST_GUARD_CONFIG, HISTORY_LIMIT, RECOVERY_FILE, SAFETY_CONFIG
 from utils import add_system_log, display_time, utc_timestamp
 
 
@@ -14,7 +14,7 @@ def default_recovery_payload() -> dict[str, Any]:
     """Build a valid recovery payload when no usable file exists."""
     nodes = default_cluster_nodes()
     return {
-        "version": 1,
+        "version": 3,
         "saved_at": utc_timestamp(),
         "cluster_nodes": nodes,
         "last_committed_nodes": copy.deepcopy(nodes),
@@ -22,13 +22,27 @@ def default_recovery_payload() -> dict[str, Any]:
         "system_logs": [],
         "last_scale_time": 0.0,
         "low_demand_count": 0,
+        # Forecast Scorecard & Scaling Guard state.
+        "forecast_history": [],
+        "forecast_total_scored": 0,
+        "forecast_trust_status": "UNVERIFIED",
+        "autonomy_level": "SAFE_MODE",
+        "predictive_ops_enabled": False,
+        "blocked_scaling_actions": [],
+        "last_scale_action": None,
+        "last_scale_action_time": 0.0,
+        "current_action_reason": "No scaling advice has been produced yet.",
     }
 
 
 def load_recovery_state(
     recovery_file: Path = RECOVERY_FILE,
 ) -> tuple[dict[str, Any], str | None]:
-    """Load and validate persistent recovery state."""
+    """Load and validate persistent recovery state.
+
+    Version-1 recovery files remain valid. Missing challenge fields are filled
+    with safe defaults and re-evaluated by the Forecast Trust Gate at startup.
+    """
     if not recovery_file.exists():
         return default_recovery_payload(), None
 
@@ -52,14 +66,61 @@ def load_recovery_state(
 
         payload["cluster_nodes"] = nodes
         payload["last_committed_nodes"] = committed or copy.deepcopy(nodes)
-        payload["snapshots"] = payload.get("snapshots", [])[
+        payload["snapshots"] = payload.get("snapshots", [])[ 
             -SAFETY_CONFIG["max_snapshot_history"] :
         ]
-        payload["system_logs"] = payload.get("system_logs", [])[
+        payload["system_logs"] = payload.get("system_logs", [])[ 
             -SAFETY_CONFIG["max_log_entries"] :
         ]
         payload["last_scale_time"] = float(payload.get("last_scale_time", 0.0))
         payload["low_demand_count"] = int(payload.get("low_demand_count", 0))
+
+        forecast_history = payload.get("forecast_history", [])
+        if not isinstance(forecast_history, list):
+            forecast_history = []
+        payload["forecast_history"] = forecast_history[-HISTORY_LIMIT:]
+        payload["forecast_total_scored"] = max(
+            int(payload.get("forecast_total_scored", len(forecast_history))),
+            len(forecast_history),
+        )
+
+        trust_status = str(payload.get("forecast_trust_status", "UNVERIFIED"))
+        if trust_status not in {"UNVERIFIED", "TRUSTED", "DEGRADED"}:
+            trust_status = "UNVERIFIED"
+        payload["forecast_trust_status"] = trust_status
+
+        autonomy_level = str(payload.get("autonomy_level", "SAFE_MODE"))
+        if autonomy_level not in {"SAFE_MODE", "ASSISTED_MODE", "AUTONOMOUS_MODE"}:
+            autonomy_level = "SAFE_MODE"
+        payload["autonomy_level"] = autonomy_level
+        payload["predictive_ops_enabled"] = bool(
+            payload.get("predictive_ops_enabled", False)
+        )
+
+        blocked = payload.get("blocked_scaling_actions", [])
+        if not isinstance(blocked, list):
+            blocked = []
+        payload["blocked_scaling_actions"] = blocked[
+            -int(FORECAST_GUARD_CONFIG["max_blocked_actions"]) :
+        ]
+
+        last_action = payload.get("last_scale_action")
+        if last_action not in {"scale_up", "scale_down", None}:
+            last_action = None
+        payload["last_scale_action"] = last_action
+        payload["last_scale_action_time"] = float(
+            payload.get("last_scale_action_time", 0.0)
+        )
+        payload["current_action_reason"] = str(
+            payload.get(
+                "current_action_reason",
+                "No scaling advice has been produced yet.",
+            )
+        )
+
+        # A pending forecast is intentionally not restored: a process restart
+        # breaks the strict "next reading" continuity required for fair scoring.
+        payload["pending_forecast"] = None
         return payload, "Recovery state restored from disk."
     except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
         return (
@@ -71,9 +132,9 @@ def load_recovery_state(
 def persist_recovery_state(
     state: MutableMapping[str, Any], recovery_file: Path = RECOVERY_FILE
 ) -> None:
-    """Atomically persist the last stable application state."""
+    """Atomically persist the last stable application and challenge state."""
     payload = {
-        "version": 1,
+        "version": 3,
         "saved_at": utc_timestamp(),
         "cluster_nodes": state["cluster_nodes"],
         "last_committed_nodes": state["last_committed_nodes"],
@@ -85,6 +146,20 @@ def persist_recovery_state(
         ],
         "last_scale_time": state["last_scale_time"],
         "low_demand_count": state["low_demand_count"],
+        "forecast_history": state.get("forecast_history", [])[-HISTORY_LIMIT:],
+        "forecast_total_scored": int(state.get("forecast_total_scored", 0)),
+        "forecast_trust_status": state.get("forecast_trust_status", "UNVERIFIED"),
+        "autonomy_level": state.get("autonomy_level", "SAFE_MODE"),
+        "predictive_ops_enabled": bool(state.get("predictive_ops_enabled", False)),
+        "blocked_scaling_actions": state.get("blocked_scaling_actions", [])[ 
+            -int(FORECAST_GUARD_CONFIG["max_blocked_actions"]) :
+        ],
+        "last_scale_action": state.get("last_scale_action"),
+        "last_scale_action_time": float(state.get("last_scale_action_time", 0.0)),
+        "current_action_reason": state.get(
+            "current_action_reason",
+            "No scaling advice has been produced yet.",
+        ),
     }
 
     temporary = recovery_file.with_suffix(".tmp")

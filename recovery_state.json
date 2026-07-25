@@ -1,168 +1,3120 @@
 {
-  "version": 1,
-  "saved_at": 1784578239.0638156,
+  "version": 3,
+  "saved_at": 1784958324.259708,
   "cluster_nodes": [
     {
-      "name": "Node 2",
+      "name": "Node 8",
       "capacity": 4000,
-      "assigned_requests": 1447.5,
-      "cpu": 47.67,
-      "memory": 52.61,
-      "status": "Healthy",
-      "last_heartbeat": 1784578238.8130689,
-      "health_score": 55.37
+      "assigned_requests": 2513.59,
+      "cpu": 69.53,
+      "memory": 70.73,
+      "status": "Moderate",
+      "last_heartbeat": 1784958323.9950469,
+      "health_score": 37.0
     },
     {
-      "name": "Node 3",
+      "name": "Node 9",
       "capacity": 4000,
-      "assigned_requests": 1447.5,
-      "cpu": 47.67,
-      "memory": 52.61,
+      "assigned_requests": 2513.59,
+      "cpu": 69.53,
+      "memory": 70.73,
+      "status": "Moderate",
+      "last_heartbeat": 1784958323.9950469,
+      "health_score": 37.0
+    },
+    {
+      "name": "Node 10",
+      "capacity": 4000,
+      "assigned_requests": 1924.83,
+      "cpu": 57.46,
+      "memory": 60.72,
       "status": "Healthy",
-      "last_heartbeat": 1784578238.8130689,
-      "health_score": 55.37
+      "last_heartbeat": 1784958323.9950469,
+      "health_score": 47.14
     }
   ],
   "last_committed_nodes": [
     {
-      "name": "Node 2",
+      "name": "Node 8",
       "capacity": 4000,
-      "assigned_requests": 4255.0,
-      "cpu": 100.0,
-      "memory": 100.0,
-      "status": "Overloaded",
-      "last_heartbeat": 1784578232.228038,
-      "health_score": 0.0
+      "assigned_requests": 2180.77,
+      "cpu": 62.71,
+      "memory": 65.07,
+      "status": "Healthy",
+      "last_heartbeat": 1784958275.9654481,
+      "health_score": 42.73
     },
     {
-      "name": "Node 3",
+      "name": "Node 9",
       "capacity": 4000,
-      "assigned_requests": 4255.0,
-      "cpu": 100.0,
-      "memory": 100.0,
-      "status": "Overloaded",
-      "last_heartbeat": 1784578232.228038,
-      "health_score": 0.0
+      "assigned_requests": 2180.77,
+      "cpu": 62.71,
+      "memory": 65.07,
+      "status": "Healthy",
+      "last_heartbeat": 1784958275.9654481,
+      "health_score": 42.73
+    },
+    {
+      "name": "Node 10",
+      "capacity": 4000,
+      "assigned_requests": 2950.46,
+      "cpu": 78.48,
+      "memory": 78.16,
+      "status": "Moderate",
+      "last_heartbeat": 1784958276.342131,
+      "health_score": 29.48
     }
   ],
   "snapshots": [
     {
-      "id": "snapshot-1784578213563",
-      "timestamp": 1784578213.563824,
-      "time": "02:10:13",
-      "reason": "Demand remained low for the configured observation window.",
-      "action": "scale_down",
-      "nodes": [
-        {
-          "name": "Node 1",
-          "capacity": 4000,
-          "assigned_requests": 928.33,
-          "cpu": 37.03,
-          "memory": 43.78,
-          "status": "Healthy",
-          "last_heartbeat": 1784578213.5546834,
-          "health_score": 64.31
-        },
-        {
-          "name": "Node 2",
-          "capacity": 4000,
-          "assigned_requests": 928.33,
-          "cpu": 37.03,
-          "memory": 43.78,
-          "status": "Healthy",
-          "last_heartbeat": 1784578213.5546834,
-          "health_score": 64.31
-        },
-        {
-          "name": "Node 3",
-          "capacity": 4000,
-          "assigned_requests": 928.33,
-          "cpu": 37.03,
-          "memory": 43.78,
-          "status": "Healthy",
-          "last_heartbeat": 1784578213.5546834,
-          "health_score": 64.31
-        }
-      ],
-      "last_scale_time": 0.0,
-      "low_demand_count": 5
-    },
-    {
-      "id": "snapshot-1784578232238",
-      "timestamp": 1784578232.238448,
-      "time": "02:10:32",
-      "reason": "Predicted demand or utilization exceeded the safe threshold.",
+      "id": "snapshot-1784957615881",
+      "timestamp": 1784957615.8813376,
+      "time": "11:33:35",
+      "reason": "Scale Up because current response time reached 3.13 seconds.",
       "action": "scale_up",
       "nodes": [
         {
           "name": "Node 2",
           "capacity": 4000,
-          "assigned_requests": 4255.0,
-          "cpu": 100.0,
-          "memory": 100.0,
-          "status": "Overloaded",
-          "last_heartbeat": 1784578232.228038,
-          "health_score": 0.0
+          "assigned_requests": 1574.32,
+          "cpu": 50.27,
+          "memory": 54.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 53.19
         },
         {
           "name": "Node 3",
           "capacity": 4000,
-          "assigned_requests": 4255.0,
-          "cpu": 100.0,
-          "memory": 100.0,
-          "status": "Overloaded",
-          "last_heartbeat": 1784578232.228038,
-          "health_score": 0.0
+          "assigned_requests": 1574.32,
+          "cpu": 50.27,
+          "memory": 54.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 53.19
+        },
+        {
+          "name": "Node 4",
+          "capacity": 4000,
+          "assigned_requests": 1574.32,
+          "cpu": 50.27,
+          "memory": 54.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 53.19
+        },
+        {
+          "name": "Node 5",
+          "capacity": 4000,
+          "assigned_requests": 1574.32,
+          "cpu": 50.27,
+          "memory": 54.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 53.19
+        },
+        {
+          "name": "Node 6",
+          "capacity": 4000,
+          "assigned_requests": 1574.32,
+          "cpu": 50.27,
+          "memory": 54.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 53.19
+        },
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 1574.32,
+          "cpu": 50.27,
+          "memory": 54.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 53.19
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 1630.08,
+          "cpu": 51.42,
+          "memory": 55.71,
+          "status": "Healthy",
+          "last_heartbeat": 1784957615.339759,
+          "health_score": 52.22
         }
       ],
-      "last_scale_time": 1784578213.5645144,
+      "last_scale_time": 1784957586.494724,
+      "low_demand_count": 0
+    },
+    {
+      "id": "snapshot-1784957981565",
+      "timestamp": 1784957981.5655804,
+      "time": "11:39:41",
+      "reason": "Scale Down because demand remained below 35% of available capacity for 5 consecutive readings.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 2",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 3",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 4",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 5",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 6",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 123.25,
+          "cpu": 20.53,
+          "memory": 30.1,
+          "status": "Healthy",
+          "last_heartbeat": 1784957981.523545,
+          "health_score": 78.17
+        }
+      ],
+      "last_scale_time": 1784957615.8839884,
+      "low_demand_count": 5
+    },
+    {
+      "id": "snapshot-1784958002954",
+      "timestamp": 1784958002.954293,
+      "time": "11:40:02",
+      "reason": "Scale Down because demand remained below 35% of available capacity for 5 consecutive readings.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 3",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        },
+        {
+          "name": "Node 4",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        },
+        {
+          "name": "Node 5",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        },
+        {
+          "name": "Node 6",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        },
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 280.29,
+          "cpu": 23.75,
+          "memory": 32.76,
+          "status": "Healthy",
+          "last_heartbeat": 1784958002.940838,
+          "health_score": 75.47
+        }
+      ],
+      "last_scale_time": 1784957981.5753615,
+      "low_demand_count": 11
+    },
+    {
+      "id": "snapshot-1784958023251",
+      "timestamp": 1784958023.2513354,
+      "time": "11:40:23",
+      "reason": "Scale Down because demand remained below 35% of available capacity for 5 consecutive readings.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 4",
+          "capacity": 4000,
+          "assigned_requests": 417.0,
+          "cpu": 26.55,
+          "memory": 35.09,
+          "status": "Healthy",
+          "last_heartbeat": 1784958022.849095,
+          "health_score": 73.12
+        },
+        {
+          "name": "Node 5",
+          "capacity": 4000,
+          "assigned_requests": 417.0,
+          "cpu": 26.55,
+          "memory": 35.09,
+          "status": "Healthy",
+          "last_heartbeat": 1784958022.849095,
+          "health_score": 73.12
+        },
+        {
+          "name": "Node 6",
+          "capacity": 4000,
+          "assigned_requests": 417.0,
+          "cpu": 26.55,
+          "memory": 35.09,
+          "status": "Healthy",
+          "last_heartbeat": 1784958022.849095,
+          "health_score": 73.12
+        },
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 417.0,
+          "cpu": 26.55,
+          "memory": 35.09,
+          "status": "Healthy",
+          "last_heartbeat": 1784958022.849095,
+          "health_score": 73.12
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 417.0,
+          "cpu": 26.55,
+          "memory": 35.09,
+          "status": "Healthy",
+          "last_heartbeat": 1784958022.849095,
+          "health_score": 73.12
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 417.0,
+          "cpu": 26.55,
+          "memory": 35.09,
+          "status": "Healthy",
+          "last_heartbeat": 1784958022.849095,
+          "health_score": 73.12
+        }
+      ],
+      "last_scale_time": 1784958002.9552703,
+      "low_demand_count": 9
+    },
+    {
+      "id": "snapshot-1784958044858",
+      "timestamp": 1784958044.8583982,
+      "time": "11:40:44",
+      "reason": "Scale Down because demand remained below 35% of available capacity for 5 consecutive readings.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 5",
+          "capacity": 4000,
+          "assigned_requests": 631.8,
+          "cpu": 30.95,
+          "memory": 38.74,
+          "status": "Healthy",
+          "last_heartbeat": 1784958044.4738593,
+          "health_score": 69.42
+        },
+        {
+          "name": "Node 6",
+          "capacity": 4000,
+          "assigned_requests": 631.8,
+          "cpu": 30.95,
+          "memory": 38.74,
+          "status": "Healthy",
+          "last_heartbeat": 1784958044.4738593,
+          "health_score": 69.42
+        },
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 631.8,
+          "cpu": 30.95,
+          "memory": 38.74,
+          "status": "Healthy",
+          "last_heartbeat": 1784958044.4738593,
+          "health_score": 69.42
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 631.8,
+          "cpu": 30.95,
+          "memory": 38.74,
+          "status": "Healthy",
+          "last_heartbeat": 1784958044.4738593,
+          "health_score": 69.42
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 631.8,
+          "cpu": 30.95,
+          "memory": 38.74,
+          "status": "Healthy",
+          "last_heartbeat": 1784958044.4738593,
+          "health_score": 69.42
+        }
+      ],
+      "last_scale_time": 1784958023.2552018,
+      "low_demand_count": 7
+    },
+    {
+      "id": "snapshot-1784958065881",
+      "timestamp": 1784958065.881809,
+      "time": "11:41:05",
+      "reason": "Scale Down because demand remained below 35% of available capacity for 5 consecutive readings.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 6",
+          "capacity": 4000,
+          "assigned_requests": 723.0,
+          "cpu": 32.82,
+          "memory": 40.29,
+          "status": "Healthy",
+          "last_heartbeat": 1784958065.498052,
+          "health_score": 67.85
+        },
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 723.0,
+          "cpu": 32.82,
+          "memory": 40.29,
+          "status": "Healthy",
+          "last_heartbeat": 1784958065.498052,
+          "health_score": 67.85
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 723.0,
+          "cpu": 32.82,
+          "memory": 40.29,
+          "status": "Healthy",
+          "last_heartbeat": 1784958065.498052,
+          "health_score": 67.85
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 723.0,
+          "cpu": 32.82,
+          "memory": 40.29,
+          "status": "Healthy",
+          "last_heartbeat": 1784958065.498052,
+          "health_score": 67.85
+        }
+      ],
+      "last_scale_time": 1784958044.8600364,
+      "low_demand_count": 9
+    },
+    {
+      "id": "snapshot-1784958087175",
+      "timestamp": 1784958087.1752944,
+      "time": "11:41:27",
+      "reason": "Scale Down because demand remained below 35% of available capacity for 5 consecutive readings.",
+      "action": "scale_down",
+      "nodes": [
+        {
+          "name": "Node 7",
+          "capacity": 4000,
+          "assigned_requests": 825.67,
+          "cpu": 34.93,
+          "memory": 42.04,
+          "status": "Healthy",
+          "last_heartbeat": 1784958086.771502,
+          "health_score": 66.07
+        },
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 825.67,
+          "cpu": 34.93,
+          "memory": 42.04,
+          "status": "Healthy",
+          "last_heartbeat": 1784958086.771502,
+          "health_score": 66.07
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 825.67,
+          "cpu": 34.93,
+          "memory": 42.04,
+          "status": "Healthy",
+          "last_heartbeat": 1784958086.771502,
+          "health_score": 66.07
+        }
+      ],
+      "last_scale_time": 1784958065.8831377,
+      "low_demand_count": 6
+    },
+    {
+      "id": "snapshot-1784958276341",
+      "timestamp": 1784958276.3418655,
+      "time": "11:44:36",
+      "reason": "Scale Up because current request demand reached 91% of available cluster capacity.",
+      "action": "scale_up",
+      "nodes": [
+        {
+          "name": "Node 8",
+          "capacity": 4000,
+          "assigned_requests": 3656.0,
+          "cpu": 92.95,
+          "memory": 90.15,
+          "status": "Overloaded",
+          "last_heartbeat": 1784958275.9654481,
+          "health_score": 7.33
+        },
+        {
+          "name": "Node 9",
+          "capacity": 4000,
+          "assigned_requests": 3656.0,
+          "cpu": 92.95,
+          "memory": 90.15,
+          "status": "Overloaded",
+          "last_heartbeat": 1784958275.9654481,
+          "health_score": 7.33
+        }
+      ],
+      "last_scale_time": 1784958087.176377,
       "low_demand_count": 0
     }
   ],
   "system_logs": [
     {
-      "time": "02:10:13",
-      "timestamp": 1784578213.5640333,
-      "initiator": "System",
-      "result": "Started",
-      "message": "Scaling transaction started: scale_down. Snapshot created."
-    },
-    {
-      "time": "02:10:13",
-      "timestamp": 1784578213.5646305,
-      "initiator": "System",
-      "result": "Committed",
-      "message": "Scaling transaction committed: scale_down."
-    },
-    {
-      "time": "02:10:32",
-      "timestamp": 1784578232.2270288,
-      "initiator": "Operator",
-      "result": "Info",
-      "message": "Unexpected system anomaly simulation triggered."
-    },
-    {
-      "time": "02:10:32",
-      "timestamp": 1784578232.238662,
+      "time": "09:58:18",
+      "timestamp": 1784951898.4421198,
       "initiator": "System",
       "result": "Started",
       "message": "Scaling transaction started: scale_up. Snapshot created."
     },
     {
-      "time": "02:10:32",
-      "timestamp": 1784578232.2395196,
+      "time": "09:58:18",
+      "timestamp": 1784951898.4432106,
       "initiator": "Recovery Layer",
       "result": "Rollback",
       "message": "Automatic rollback after failed post-scaling validation."
     },
     {
-      "time": "02:10:32",
-      "timestamp": 1784578232.247296,
+      "time": "09:58:18",
+      "timestamp": 1784951898.447542,
+      "initiator": "System",
+      "result": "Rolled Back",
+      "message": "Transaction rolled back: Healthy cluster capacity is below predicted demand.; At least one node remains critically overloaded."
+    },
+    {
+      "time": "09:58:41",
+      "timestamp": 1784951921.5159488,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "09:58:41",
+      "timestamp": 1784951921.517101,
+      "initiator": "Recovery Layer",
+      "result": "Rollback",
+      "message": "Automatic rollback after failed post-scaling validation."
+    },
+    {
+      "time": "09:58:41",
+      "timestamp": 1784951921.5233023,
+      "initiator": "System",
+      "result": "Rolled Back",
+      "message": "Transaction rolled back: Healthy cluster capacity is below predicted demand.; At least one node remains critically overloaded."
+    },
+    {
+      "time": "11:30:32",
+      "timestamp": 1784957432.27008,
+      "initiator": "Forecast Trust Gate",
+      "result": "DEGRADED",
+      "message": "Forecast trust changed to DEGRADED at 0.00% rolling accuracy. Predictive operations disabled; reactive scaling remains available."
+    },
+    {
+      "time": "11:31:13",
+      "timestamp": 1784957473.528242,
+      "initiator": "Operator",
+      "result": "Info",
+      "message": "Expected result-day traffic surge triggered."
+    },
+    {
+      "time": "11:31:13",
+      "timestamp": 1784957473.8831122,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:31:13",
+      "timestamp": 1784957473.884864,
+      "initiator": "Recovery Layer",
+      "result": "Rollback",
+      "message": "Automatic rollback after failed post-scaling validation."
+    },
+    {
+      "time": "11:31:13",
+      "timestamp": 1784957473.9042287,
+      "initiator": "System",
+      "result": "Rolled Back",
+      "message": "Transaction rolled back: Healthy cluster capacity is below predicted demand.; At least one node remains critically overloaded."
+    },
+    {
+      "time": "11:31:16",
+      "timestamp": 1784957476.4565012,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:31:16",
+      "timestamp": 1784957476.4579873,
+      "initiator": "Recovery Layer",
+      "result": "Rollback",
+      "message": "Automatic rollback after failed post-scaling validation."
+    },
+    {
+      "time": "11:31:16",
+      "timestamp": 1784957476.4628394,
       "initiator": "System",
       "result": "Rolled Back",
       "message": "Transaction rolled back: At least one node remains critically overloaded."
+    },
+    {
+      "time": "11:31:18",
+      "timestamp": 1784957478.7156126,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:31:18",
+      "timestamp": 1784957478.7170434,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:31:21",
+      "timestamp": 1784957481.1215334,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 18s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:31:23",
+      "timestamp": 1784957483.621192,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 15s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:31:28",
+      "timestamp": 1784957488.096062,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 11s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:31:30",
+      "timestamp": 1784957490.339978,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 40.23%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:31:37",
+      "timestamp": 1784957497.2090948,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 2s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:31:39",
+      "timestamp": 1784957499.4817083,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:31:39",
+      "timestamp": 1784957499.4833844,
+      "initiator": "Recovery Layer",
+      "result": "Rollback",
+      "message": "Automatic rollback after failed post-scaling validation."
+    },
+    {
+      "time": "11:31:39",
+      "timestamp": 1784957499.4880466,
+      "initiator": "System",
+      "result": "Rolled Back",
+      "message": "Transaction rolled back: At least one node remains critically overloaded."
+    },
+    {
+      "time": "11:31:41",
+      "timestamp": 1784957501.7523887,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:31:41",
+      "timestamp": 1784957501.7540476,
+      "initiator": "Recovery Layer",
+      "result": "Rollback",
+      "message": "Automatic rollback after failed post-scaling validation."
+    },
+    {
+      "time": "11:31:41",
+      "timestamp": 1784957501.7593656,
+      "initiator": "System",
+      "result": "Rolled Back",
+      "message": "Transaction rolled back: At least one node remains critically overloaded."
+    },
+    {
+      "time": "11:31:44",
+      "timestamp": 1784957504.2358856,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:31:44",
+      "timestamp": 1784957504.2370734,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:31:46",
+      "timestamp": 1784957506.4618113,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 18s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:31:48",
+      "timestamp": 1784957508.7433329,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 67.27%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:31:51",
+      "timestamp": 1784957511.030263,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 69.00%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:31:55",
+      "timestamp": 1784957515.563315,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 72.39%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:31:57",
+      "timestamp": 1784957517.750604,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 74.96%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:32:00",
+      "timestamp": 1784957520.0640178,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 4s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:32:04",
+      "timestamp": 1784957524.4139893,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 80.69%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:32:06",
+      "timestamp": 1784957526.6903784,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 79.73%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:32:08",
+      "timestamp": 1784957528.9161553,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 79.89%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:32:10",
+      "timestamp": 1784957530.861847,
+      "initiator": "Operator",
+      "result": "Info",
+      "message": "Unexpected system anomaly simulation triggered."
+    },
+    {
+      "time": "11:32:15",
+      "timestamp": 1784957535.779215,
+      "initiator": "Forecast Trust Gate",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Predictive Scale Up blocked because rolling forecast accuracy is 76.97%, below the 85% trust threshold."
+    },
+    {
+      "time": "11:32:18",
+      "timestamp": 1784957538.0234387,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:32:18",
+      "timestamp": 1784957538.0250132,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:32:45",
+      "timestamp": 1784957565.3091488,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:32:45",
+      "timestamp": 1784957565.3109038,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:32:47",
+      "timestamp": 1784957567.8191416,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 17s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:32:55",
+      "timestamp": 1784957575.0283391,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 10s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:32:59",
+      "timestamp": 1784957579.7010837,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 6s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:01",
+      "timestamp": 1784957581.9583862,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 3s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:06",
+      "timestamp": 1784957586.4934537,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:33:06",
+      "timestamp": 1784957586.4949307,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:33:11",
+      "timestamp": 1784957591.199741,
+      "initiator": "Forecast Trust Gate",
+      "result": "TRUSTED",
+      "message": "Forecast trust changed to TRUSTED after 75 verified forecasts with 85.32% rolling accuracy. Predictive operations enabled."
+    },
+    {
+      "time": "11:33:11",
+      "timestamp": 1784957591.5758584,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 15s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:13",
+      "timestamp": 1784957593.7634377,
+      "initiator": "Forecast Trust Gate",
+      "result": "DEGRADED",
+      "message": "Forecast trust changed to DEGRADED at 84.39% rolling accuracy. Predictive operations disabled; reactive scaling remains available."
+    },
+    {
+      "time": "11:33:14",
+      "timestamp": 1784957594.2176046,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 12s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:16",
+      "timestamp": 1784957596.910207,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 10s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:19",
+      "timestamp": 1784957599.501824,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 7s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:22",
+      "timestamp": 1784957602.1446917,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the Scaling Guard is active for another 4s after the previous Scale Up operation."
+    },
+    {
+      "time": "11:33:24",
+      "timestamp": 1784957604.3326435,
+      "initiator": "Forecast Trust Gate",
+      "result": "TRUSTED",
+      "message": "Forecast trust changed to TRUSTED after 80 verified forecasts with 86.49% rolling accuracy. Predictive operations enabled."
+    },
+    {
+      "time": "11:33:29",
+      "timestamp": 1784957609.733027,
+      "initiator": "Forecast Trust Gate",
+      "result": "DEGRADED",
+      "message": "Forecast trust changed to DEGRADED at 84.60% rolling accuracy. Predictive operations disabled; reactive scaling remains available."
+    },
+    {
+      "time": "11:33:35",
+      "timestamp": 1784957615.8817284,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:33:35",
+      "timestamp": 1784957615.8844225,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:33:41",
+      "timestamp": 1784957621.0765986,
+      "initiator": "Safety Limit",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the configured maximum node limit has been reached."
+    },
+    {
+      "time": "11:33:43",
+      "timestamp": 1784957623.1081338,
+      "initiator": "Safety Limit",
+      "result": "Blocked",
+      "message": "Scale Up blocked \u2014 Scale Up blocked because the configured maximum node limit has been reached."
+    },
+    {
+      "time": "11:39:23",
+      "timestamp": 1784957963.60563,
+      "initiator": "Forecast Trust Gate",
+      "result": "ASSISTED_MODE",
+      "message": "AI autonomy changed to ASSISTED_MODE at 84.39% rolling accuracy. Forecasts remain active as recommendations, while forecast-only scaling requires higher confidence."
+    },
+    {
+      "time": "11:39:39",
+      "timestamp": 1784957979.4750535,
+      "initiator": "Forecast Trust Gate",
+      "result": "SAFE_MODE",
+      "message": "AI autonomy changed to SAFE_MODE at 72.40% rolling accuracy. Forecasts remain visible and continuously scored; reactive scaling continues using actual cluster metrics."
+    },
+    {
+      "time": "11:39:41",
+      "timestamp": 1784957981.566352,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "11:39:41",
+      "timestamp": 1784957981.576376,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "11:39:51",
+      "timestamp": 1784957991.3012495,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 10s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:39:53",
+      "timestamp": 1784957993.1547952,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 8s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:39:55",
+      "timestamp": 1784957995.132086,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 6s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:39:57",
+      "timestamp": 1784957997.215294,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 4s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:39:59",
+      "timestamp": 1784957999.1363122,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 2s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:00",
+      "timestamp": 1784958000.9906855,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:02",
+      "timestamp": 1784958002.9545078,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "11:40:02",
+      "timestamp": 1784958002.955407,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "11:40:13",
+      "timestamp": 1784958013.113514,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 10s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:15",
+      "timestamp": 1784958015.6192665,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 7s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:18",
+      "timestamp": 1784958018.182397,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 5s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:20",
+      "timestamp": 1784958020.7612593,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 2s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:23",
+      "timestamp": 1784958023.252109,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "11:40:23",
+      "timestamp": 1784958023.255552,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "11:40:40",
+      "timestamp": 1784958040.139453,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 3s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:42",
+      "timestamp": 1784958042.375071,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:44",
+      "timestamp": 1784958044.8587835,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "11:40:44",
+      "timestamp": 1784958044.8603115,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "11:40:56",
+      "timestamp": 1784958056.6449895,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 8s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:40:58",
+      "timestamp": 1784958058.5043037,
+      "initiator": "Forecast Trust Gate",
+      "result": "ASSISTED_MODE",
+      "message": "AI autonomy changed to ASSISTED_MODE at 76.70% rolling accuracy. Forecasts remain active as recommendations, while forecast-only scaling requires higher confidence."
+    },
+    {
+      "time": "11:40:58",
+      "timestamp": 1784958058.8590934,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 6s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:41:01",
+      "timestamp": 1784958061.315392,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 4s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:41:03",
+      "timestamp": 1784958063.6003458,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:41:05",
+      "timestamp": 1784958065.8821294,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "11:41:05",
+      "timestamp": 1784958065.8833642,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "11:41:24",
+      "timestamp": 1784958084.8554149,
+      "initiator": "Scaling Guard",
+      "result": "Blocked",
+      "message": "Scale Down blocked \u2014 Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation."
+    },
+    {
+      "time": "11:41:27",
+      "timestamp": 1784958087.1755822,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_down. Snapshot created."
+    },
+    {
+      "time": "11:41:27",
+      "timestamp": 1784958087.1765814,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_down."
+    },
+    {
+      "time": "11:43:17",
+      "timestamp": 1784958197.3265598,
+      "initiator": "Forecast Trust Gate",
+      "result": "AUTONOMOUS_MODE",
+      "message": "AI autonomy changed to AUTONOMOUS_MODE after 185 verified forecasts with 85.84% rolling accuracy. Trusted forecasts may now trigger predictive scaling."
+    },
+    {
+      "time": "11:43:29",
+      "timestamp": 1784958209.038386,
+      "initiator": "Forecast Trust Gate",
+      "result": "ASSISTED_MODE",
+      "message": "AI autonomy changed to ASSISTED_MODE at 83.68% rolling accuracy. Forecasts remain active as recommendations, while forecast-only scaling requires higher confidence."
+    },
+    {
+      "time": "11:44:36",
+      "timestamp": 1784958276.3420374,
+      "initiator": "System",
+      "result": "Started",
+      "message": "Scaling transaction started: scale_up. Snapshot created."
+    },
+    {
+      "time": "11:44:36",
+      "timestamp": 1784958276.3427043,
+      "initiator": "System",
+      "result": "Committed",
+      "message": "Scaling transaction committed: scale_up."
+    },
+    {
+      "time": "11:45:23",
+      "timestamp": 1784958323.9949694,
+      "initiator": "Forecast Trust Gate",
+      "result": "AUTONOMOUS_MODE",
+      "message": "AI autonomy changed to AUTONOMOUS_MODE after 240 verified forecasts with 85.05% rolling accuracy. Trusted forecasts may now trigger predictive scaling."
     }
   ],
-  "last_scale_time": 1784578213.5645144,
-  "low_demand_count": 0
+  "last_scale_time": 1784958276.3425813,
+  "low_demand_count": 0,
+  "forecast_history": [
+    {
+      "forecast_number": 121,
+      "forecast_time": "11:40:44",
+      "forecast_timestamp": 1784958044.484276,
+      "verified_time": "11:40:46",
+      "verified_timestamp": 1784958046.8740797,
+      "predicted_value": 3159.0,
+      "actual_value": 2368.0,
+      "absolute_error": 791.0,
+      "percentage_error": 33.4,
+      "accuracy": 66.6
+    },
+    {
+      "forecast_number": 122,
+      "forecast_time": "11:40:46",
+      "forecast_timestamp": 1784958046.8838503,
+      "verified_time": "11:40:49",
+      "verified_timestamp": 1784958049.1949255,
+      "predicted_value": 3097.0,
+      "actual_value": 3258.0,
+      "absolute_error": 161.0,
+      "percentage_error": 4.94,
+      "accuracy": 95.06
+    },
+    {
+      "forecast_number": 123,
+      "forecast_time": "11:40:49",
+      "forecast_timestamp": 1784958049.2060053,
+      "verified_time": "11:40:51",
+      "verified_timestamp": 1784958051.444626,
+      "predicted_value": 3339.0,
+      "actual_value": 2372.0,
+      "absolute_error": 967.0,
+      "percentage_error": 40.77,
+      "accuracy": 59.23
+    },
+    {
+      "forecast_number": 124,
+      "forecast_time": "11:40:51",
+      "forecast_timestamp": 1784958051.4555717,
+      "verified_time": "11:40:53",
+      "verified_timestamp": 1784958053.9595363,
+      "predicted_value": 3335.0,
+      "actual_value": 3200.0,
+      "absolute_error": 135.0,
+      "percentage_error": 4.22,
+      "accuracy": 95.78
+    },
+    {
+      "forecast_number": 125,
+      "forecast_time": "11:40:53",
+      "forecast_timestamp": 1784958053.9734495,
+      "verified_time": "11:40:56",
+      "verified_timestamp": 1784958056.2828093,
+      "predicted_value": 3339.0,
+      "actual_value": 3034.0,
+      "absolute_error": 305.0,
+      "percentage_error": 10.05,
+      "accuracy": 89.95
+    },
+    {
+      "forecast_number": 126,
+      "forecast_time": "11:40:56",
+      "forecast_timestamp": 1784958056.2934926,
+      "verified_time": "11:40:58",
+      "verified_timestamp": 1784958058.503993,
+      "predicted_value": 3204.0,
+      "actual_value": 2498.0,
+      "absolute_error": 706.0,
+      "percentage_error": 28.26,
+      "accuracy": 71.74
+    },
+    {
+      "forecast_number": 127,
+      "forecast_time": "11:40:58",
+      "forecast_timestamp": 1784958058.5138059,
+      "verified_time": "11:41:00",
+      "verified_timestamp": 1784958060.8303573,
+      "predicted_value": 3204.0,
+      "actual_value": 2458.0,
+      "absolute_error": 746.0,
+      "percentage_error": 30.35,
+      "accuracy": 69.65
+    },
+    {
+      "forecast_number": 128,
+      "forecast_time": "11:41:00",
+      "forecast_timestamp": 1784958060.84336,
+      "verified_time": "11:41:03",
+      "verified_timestamp": 1784958063.246642,
+      "predicted_value": 3380.0,
+      "actual_value": 2878.0,
+      "absolute_error": 502.0,
+      "percentage_error": 17.44,
+      "accuracy": 82.56
+    },
+    {
+      "forecast_number": 129,
+      "forecast_time": "11:41:03",
+      "forecast_timestamp": 1784958063.256814,
+      "verified_time": "11:41:05",
+      "verified_timestamp": 1784958065.4975255,
+      "predicted_value": 3405.0,
+      "actual_value": 2892.0,
+      "absolute_error": 513.0,
+      "percentage_error": 17.74,
+      "accuracy": 82.26
+    },
+    {
+      "forecast_number": 130,
+      "forecast_time": "11:41:05",
+      "forecast_timestamp": 1784958065.508725,
+      "verified_time": "11:41:07",
+      "verified_timestamp": 1784958067.8562362,
+      "predicted_value": 3204.0,
+      "actual_value": 2358.0,
+      "absolute_error": 846.0,
+      "percentage_error": 35.88,
+      "accuracy": 64.12
+    },
+    {
+      "forecast_number": 131,
+      "forecast_time": "11:41:07",
+      "forecast_timestamp": 1784958067.8673387,
+      "verified_time": "11:41:10",
+      "verified_timestamp": 1784958070.2332087,
+      "predicted_value": 3380.0,
+      "actual_value": 2345.0,
+      "absolute_error": 1035.0,
+      "percentage_error": 44.14,
+      "accuracy": 55.86
+    },
+    {
+      "forecast_number": 132,
+      "forecast_time": "11:41:10",
+      "forecast_timestamp": 1784958070.2449496,
+      "verified_time": "11:41:12",
+      "verified_timestamp": 1784958072.589637,
+      "predicted_value": 3163.0,
+      "actual_value": 2701.0,
+      "absolute_error": 462.0,
+      "percentage_error": 17.1,
+      "accuracy": 82.9
+    },
+    {
+      "forecast_number": 133,
+      "forecast_time": "11:41:12",
+      "forecast_timestamp": 1784958072.607293,
+      "verified_time": "11:41:14",
+      "verified_timestamp": 1784958074.931079,
+      "predicted_value": 3163.0,
+      "actual_value": 3609.0,
+      "absolute_error": 446.0,
+      "percentage_error": 12.36,
+      "accuracy": 87.64
+    },
+    {
+      "forecast_number": 134,
+      "forecast_time": "11:41:14",
+      "forecast_timestamp": 1784958074.945422,
+      "verified_time": "11:41:17",
+      "verified_timestamp": 1784958077.303694,
+      "predicted_value": 3335.0,
+      "actual_value": 3433.0,
+      "absolute_error": 98.0,
+      "percentage_error": 2.85,
+      "accuracy": 97.15
+    },
+    {
+      "forecast_number": 135,
+      "forecast_time": "11:41:17",
+      "forecast_timestamp": 1784958077.3269677,
+      "verified_time": "11:41:19",
+      "verified_timestamp": 1784958079.7507665,
+      "predicted_value": 3436.0,
+      "actual_value": 2686.0,
+      "absolute_error": 750.0,
+      "percentage_error": 27.92,
+      "accuracy": 72.08
+    },
+    {
+      "forecast_number": 136,
+      "forecast_time": "11:41:19",
+      "forecast_timestamp": 1784958079.7646158,
+      "verified_time": "11:41:22",
+      "verified_timestamp": 1784958082.07554,
+      "predicted_value": 3481.0,
+      "actual_value": 2487.0,
+      "absolute_error": 994.0,
+      "percentage_error": 39.97,
+      "accuracy": 60.03
+    },
+    {
+      "forecast_number": 137,
+      "forecast_time": "11:41:22",
+      "forecast_timestamp": 1784958082.086618,
+      "verified_time": "11:41:24",
+      "verified_timestamp": 1784958084.4726782,
+      "predicted_value": 3723.0,
+      "actual_value": 2724.0,
+      "absolute_error": 999.0,
+      "percentage_error": 36.67,
+      "accuracy": 63.33
+    },
+    {
+      "forecast_number": 138,
+      "forecast_time": "11:41:24",
+      "forecast_timestamp": 1784958084.484011,
+      "verified_time": "11:41:26",
+      "verified_timestamp": 1784958086.7703743,
+      "predicted_value": 3576.0,
+      "actual_value": 2477.0,
+      "absolute_error": 1099.0,
+      "percentage_error": 44.37,
+      "accuracy": 55.63
+    },
+    {
+      "forecast_number": 139,
+      "forecast_time": "11:41:26",
+      "forecast_timestamp": 1784958086.8032413,
+      "verified_time": "11:41:29",
+      "verified_timestamp": 1784958089.1469157,
+      "predicted_value": 3481.0,
+      "actual_value": 2652.0,
+      "absolute_error": 829.0,
+      "percentage_error": 31.26,
+      "accuracy": 68.74
+    },
+    {
+      "forecast_number": 140,
+      "forecast_time": "11:41:29",
+      "forecast_timestamp": 1784958089.161562,
+      "verified_time": "11:41:31",
+      "verified_timestamp": 1784958091.607094,
+      "predicted_value": 3481.0,
+      "actual_value": 3588.0,
+      "absolute_error": 107.0,
+      "percentage_error": 2.98,
+      "accuracy": 97.02
+    },
+    {
+      "forecast_number": 141,
+      "forecast_time": "11:41:31",
+      "forecast_timestamp": 1784958091.6228743,
+      "verified_time": "11:41:34",
+      "verified_timestamp": 1784958094.050605,
+      "predicted_value": 3481.0,
+      "actual_value": 3259.0,
+      "absolute_error": 222.0,
+      "percentage_error": 6.81,
+      "accuracy": 93.19
+    },
+    {
+      "forecast_number": 142,
+      "forecast_time": "11:41:34",
+      "forecast_timestamp": 1784958094.061882,
+      "verified_time": "11:41:36",
+      "verified_timestamp": 1784958096.3694587,
+      "predicted_value": 3955.0,
+      "actual_value": 2894.0,
+      "absolute_error": 1061.0,
+      "percentage_error": 36.66,
+      "accuracy": 63.34
+    },
+    {
+      "forecast_number": 143,
+      "forecast_time": "11:41:36",
+      "forecast_timestamp": 1784958096.37993,
+      "verified_time": "11:41:38",
+      "verified_timestamp": 1784958098.6827533,
+      "predicted_value": 3576.0,
+      "actual_value": 3298.0,
+      "absolute_error": 278.0,
+      "percentage_error": 8.43,
+      "accuracy": 91.57
+    },
+    {
+      "forecast_number": 144,
+      "forecast_time": "11:41:38",
+      "forecast_timestamp": 1784958098.6934028,
+      "verified_time": "11:41:41",
+      "verified_timestamp": 1784958101.03473,
+      "predicted_value": 3481.0,
+      "actual_value": 3353.0,
+      "absolute_error": 128.0,
+      "percentage_error": 3.82,
+      "accuracy": 96.18
+    },
+    {
+      "forecast_number": 145,
+      "forecast_time": "11:41:41",
+      "forecast_timestamp": 1784958101.0461214,
+      "verified_time": "11:41:43",
+      "verified_timestamp": 1784958103.421588,
+      "predicted_value": 3481.0,
+      "actual_value": 4295.0,
+      "absolute_error": 814.0,
+      "percentage_error": 18.95,
+      "accuracy": 81.05
+    },
+    {
+      "forecast_number": 146,
+      "forecast_time": "11:41:43",
+      "forecast_timestamp": 1784958103.4368277,
+      "verified_time": "11:41:45",
+      "verified_timestamp": 1784958105.7199628,
+      "predicted_value": 3723.0,
+      "actual_value": 3593.0,
+      "absolute_error": 130.0,
+      "percentage_error": 3.62,
+      "accuracy": 96.38
+    },
+    {
+      "forecast_number": 147,
+      "forecast_time": "11:41:45",
+      "forecast_timestamp": 1784958105.7312412,
+      "verified_time": "11:41:48",
+      "verified_timestamp": 1784958108.0847454,
+      "predicted_value": 3481.0,
+      "actual_value": 3465.0,
+      "absolute_error": 16.0,
+      "percentage_error": 0.46,
+      "accuracy": 99.54
+    },
+    {
+      "forecast_number": 148,
+      "forecast_time": "11:41:48",
+      "forecast_timestamp": 1784958108.0970187,
+      "verified_time": "11:41:50",
+      "verified_timestamp": 1784958110.3688035,
+      "predicted_value": 3723.0,
+      "actual_value": 3968.0,
+      "absolute_error": 245.0,
+      "percentage_error": 6.17,
+      "accuracy": 93.83
+    },
+    {
+      "forecast_number": 149,
+      "forecast_time": "11:41:50",
+      "forecast_timestamp": 1784958110.3802779,
+      "verified_time": "11:41:52",
+      "verified_timestamp": 1784958112.730997,
+      "predicted_value": 3818.0,
+      "actual_value": 4148.0,
+      "absolute_error": 330.0,
+      "percentage_error": 7.96,
+      "accuracy": 92.04
+    },
+    {
+      "forecast_number": 150,
+      "forecast_time": "11:41:52",
+      "forecast_timestamp": 1784958112.7438712,
+      "verified_time": "11:41:54",
+      "verified_timestamp": 1784958114.9703844,
+      "predicted_value": 4382.0,
+      "actual_value": 2909.0,
+      "absolute_error": 1473.0,
+      "percentage_error": 50.64,
+      "accuracy": 49.36
+    },
+    {
+      "forecast_number": 151,
+      "forecast_time": "11:41:54",
+      "forecast_timestamp": 1784958114.9821537,
+      "verified_time": "11:41:57",
+      "verified_timestamp": 1784958117.1815612,
+      "predicted_value": 4139.0,
+      "actual_value": 3732.0,
+      "absolute_error": 407.0,
+      "percentage_error": 10.91,
+      "accuracy": 89.09
+    },
+    {
+      "forecast_number": 152,
+      "forecast_time": "11:41:57",
+      "forecast_timestamp": 1784958117.1932318,
+      "verified_time": "11:41:59",
+      "verified_timestamp": 1784958119.4922957,
+      "predicted_value": 4519.0,
+      "actual_value": 4635.0,
+      "absolute_error": 116.0,
+      "percentage_error": 2.5,
+      "accuracy": 97.5
+    },
+    {
+      "forecast_number": 153,
+      "forecast_time": "11:41:59",
+      "forecast_timestamp": 1784958119.5118577,
+      "verified_time": "11:42:01",
+      "verified_timestamp": 1784958121.8143592,
+      "predicted_value": 4425.0,
+      "actual_value": 3135.0,
+      "absolute_error": 1290.0,
+      "percentage_error": 41.15,
+      "accuracy": 58.85
+    },
+    {
+      "forecast_number": 154,
+      "forecast_time": "11:42:01",
+      "forecast_timestamp": 1784958121.828766,
+      "verified_time": "11:42:04",
+      "verified_timestamp": 1784958124.4095607,
+      "predicted_value": 4045.0,
+      "actual_value": 4464.0,
+      "absolute_error": 419.0,
+      "percentage_error": 9.39,
+      "accuracy": 90.61
+    },
+    {
+      "forecast_number": 155,
+      "forecast_time": "11:42:04",
+      "forecast_timestamp": 1784958124.4210954,
+      "verified_time": "11:42:06",
+      "verified_timestamp": 1784958126.7881863,
+      "predicted_value": 4283.0,
+      "actual_value": 4299.0,
+      "absolute_error": 16.0,
+      "percentage_error": 0.37,
+      "accuracy": 99.63
+    },
+    {
+      "forecast_number": 156,
+      "forecast_time": "11:42:06",
+      "forecast_timestamp": 1784958126.8009598,
+      "verified_time": "11:42:09",
+      "verified_timestamp": 1784958129.076433,
+      "predicted_value": 4045.0,
+      "actual_value": 3834.0,
+      "absolute_error": 211.0,
+      "percentage_error": 5.5,
+      "accuracy": 94.5
+    },
+    {
+      "forecast_number": 157,
+      "forecast_time": "11:42:09",
+      "forecast_timestamp": 1784958129.0907042,
+      "verified_time": "11:42:11",
+      "verified_timestamp": 1784958131.4326143,
+      "predicted_value": 4425.0,
+      "actual_value": 3959.0,
+      "absolute_error": 466.0,
+      "percentage_error": 11.77,
+      "accuracy": 88.23
+    },
+    {
+      "forecast_number": 158,
+      "forecast_time": "11:42:11",
+      "forecast_timestamp": 1784958131.4432251,
+      "verified_time": "11:42:13",
+      "verified_timestamp": 1784958133.6703405,
+      "predicted_value": 4519.0,
+      "actual_value": 3072.0,
+      "absolute_error": 1447.0,
+      "percentage_error": 47.1,
+      "accuracy": 52.9
+    },
+    {
+      "forecast_number": 159,
+      "forecast_time": "11:42:13",
+      "forecast_timestamp": 1784958133.681899,
+      "verified_time": "11:42:15",
+      "verified_timestamp": 1784958135.9927285,
+      "predicted_value": 4139.0,
+      "actual_value": 3157.0,
+      "absolute_error": 982.0,
+      "percentage_error": 31.11,
+      "accuracy": 68.89
+    },
+    {
+      "forecast_number": 160,
+      "forecast_time": "11:42:16",
+      "forecast_timestamp": 1784958136.0041127,
+      "verified_time": "11:42:18",
+      "verified_timestamp": 1784958138.4710724,
+      "predicted_value": 4382.0,
+      "actual_value": 3423.0,
+      "absolute_error": 959.0,
+      "percentage_error": 28.02,
+      "accuracy": 71.98
+    },
+    {
+      "forecast_number": 161,
+      "forecast_time": "11:42:18",
+      "forecast_timestamp": 1784958138.4840517,
+      "verified_time": "11:42:20",
+      "verified_timestamp": 1784958140.827192,
+      "predicted_value": 4526.0,
+      "actual_value": 3260.0,
+      "absolute_error": 1266.0,
+      "percentage_error": 38.83,
+      "accuracy": 61.17
+    },
+    {
+      "forecast_number": 162,
+      "forecast_time": "11:42:20",
+      "forecast_timestamp": 1784958140.8397527,
+      "verified_time": "11:42:23",
+      "verified_timestamp": 1784958143.2850401,
+      "predicted_value": 4871.0,
+      "actual_value": 4731.0,
+      "absolute_error": 140.0,
+      "percentage_error": 2.96,
+      "accuracy": 97.04
+    },
+    {
+      "forecast_number": 163,
+      "forecast_time": "11:42:23",
+      "forecast_timestamp": 1784958143.2960489,
+      "verified_time": "11:42:25",
+      "verified_timestamp": 1784958145.554703,
+      "predicted_value": 4935.0,
+      "actual_value": 5500.0,
+      "absolute_error": 565.0,
+      "percentage_error": 10.27,
+      "accuracy": 89.73
+    },
+    {
+      "forecast_number": 164,
+      "forecast_time": "11:42:25",
+      "forecast_timestamp": 1784958145.5655932,
+      "verified_time": "11:42:27",
+      "verified_timestamp": 1784958147.9240239,
+      "predicted_value": 4871.0,
+      "actual_value": 5161.0,
+      "absolute_error": 290.0,
+      "percentage_error": 5.62,
+      "accuracy": 94.38
+    },
+    {
+      "forecast_number": 165,
+      "forecast_time": "11:42:27",
+      "forecast_timestamp": 1784958147.9421365,
+      "verified_time": "11:42:30",
+      "verified_timestamp": 1784958150.3412707,
+      "predicted_value": 4733.0,
+      "actual_value": 3865.0,
+      "absolute_error": 868.0,
+      "percentage_error": 22.46,
+      "accuracy": 77.54
+    },
+    {
+      "forecast_number": 166,
+      "forecast_time": "11:42:30",
+      "forecast_timestamp": 1784958150.3552082,
+      "verified_time": "11:42:32",
+      "verified_timestamp": 1784958152.7032156,
+      "predicted_value": 4639.0,
+      "actual_value": 3979.0,
+      "absolute_error": 660.0,
+      "percentage_error": 16.59,
+      "accuracy": 83.41
+    },
+    {
+      "forecast_number": 167,
+      "forecast_time": "11:42:32",
+      "forecast_timestamp": 1784958152.714703,
+      "verified_time": "11:42:35",
+      "verified_timestamp": 1784958155.027134,
+      "predicted_value": 4776.0,
+      "actual_value": 4077.0,
+      "absolute_error": 699.0,
+      "percentage_error": 17.14,
+      "accuracy": 82.86
+    },
+    {
+      "forecast_number": 168,
+      "forecast_time": "11:42:35",
+      "forecast_timestamp": 1784958155.0449076,
+      "verified_time": "11:42:37",
+      "verified_timestamp": 1784958157.2864661,
+      "predicted_value": 5145.0,
+      "actual_value": 4108.0,
+      "absolute_error": 1037.0,
+      "percentage_error": 25.24,
+      "accuracy": 74.76
+    },
+    {
+      "forecast_number": 169,
+      "forecast_time": "11:42:37",
+      "forecast_timestamp": 1784958157.2974358,
+      "verified_time": "11:42:39",
+      "verified_timestamp": 1784958159.689211,
+      "predicted_value": 5283.0,
+      "actual_value": 5465.0,
+      "absolute_error": 182.0,
+      "percentage_error": 3.33,
+      "accuracy": 96.67
+    },
+    {
+      "forecast_number": 170,
+      "forecast_time": "11:42:39",
+      "forecast_timestamp": 1784958159.7008598,
+      "verified_time": "11:42:42",
+      "verified_timestamp": 1784958162.1279476,
+      "predicted_value": 4935.0,
+      "actual_value": 4536.0,
+      "absolute_error": 399.0,
+      "percentage_error": 8.8,
+      "accuracy": 91.2
+    },
+    {
+      "forecast_number": 171,
+      "forecast_time": "11:42:42",
+      "forecast_timestamp": 1784958162.1389623,
+      "verified_time": "11:42:44",
+      "verified_timestamp": 1784958164.438141,
+      "predicted_value": 4733.0,
+      "actual_value": 5799.0,
+      "absolute_error": 1066.0,
+      "percentage_error": 18.38,
+      "accuracy": 81.62
+    },
+    {
+      "forecast_number": 172,
+      "forecast_time": "11:42:44",
+      "forecast_timestamp": 1784958164.4552305,
+      "verified_time": "11:42:46",
+      "verified_timestamp": 1784958166.7266634,
+      "predicted_value": 4871.0,
+      "actual_value": 4129.0,
+      "absolute_error": 742.0,
+      "percentage_error": 17.97,
+      "accuracy": 82.03
+    },
+    {
+      "forecast_number": 173,
+      "forecast_time": "11:42:46",
+      "forecast_timestamp": 1784958166.7383122,
+      "verified_time": "11:42:49",
+      "verified_timestamp": 1784958169.0323377,
+      "predicted_value": 5283.0,
+      "actual_value": 4760.0,
+      "absolute_error": 523.0,
+      "percentage_error": 10.99,
+      "accuracy": 89.01
+    },
+    {
+      "forecast_number": 174,
+      "forecast_time": "11:42:49",
+      "forecast_timestamp": 1784958169.0440981,
+      "verified_time": "11:42:51",
+      "verified_timestamp": 1784958171.3363237,
+      "predicted_value": 5047.0,
+      "actual_value": 5456.0,
+      "absolute_error": 409.0,
+      "percentage_error": 7.5,
+      "accuracy": 92.5
+    },
+    {
+      "forecast_number": 175,
+      "forecast_time": "11:42:51",
+      "forecast_timestamp": 1784958171.3477716,
+      "verified_time": "11:42:53",
+      "verified_timestamp": 1784958173.631513,
+      "predicted_value": 5040.0,
+      "actual_value": 3674.0,
+      "absolute_error": 1366.0,
+      "percentage_error": 37.18,
+      "accuracy": 62.82
+    },
+    {
+      "forecast_number": 176,
+      "forecast_time": "11:42:53",
+      "forecast_timestamp": 1784958173.6429691,
+      "verified_time": "11:42:55",
+      "verified_timestamp": 1784958175.9134862,
+      "predicted_value": 5040.0,
+      "actual_value": 4015.0,
+      "absolute_error": 1025.0,
+      "percentage_error": 25.53,
+      "accuracy": 74.47
+    },
+    {
+      "forecast_number": 177,
+      "forecast_time": "11:42:55",
+      "forecast_timestamp": 1784958175.9280448,
+      "verified_time": "11:42:58",
+      "verified_timestamp": 1784958178.3709404,
+      "predicted_value": 5040.0,
+      "actual_value": 5209.0,
+      "absolute_error": 169.0,
+      "percentage_error": 3.24,
+      "accuracy": 96.76
+    },
+    {
+      "forecast_number": 178,
+      "forecast_time": "11:42:58",
+      "forecast_timestamp": 1784958178.3819633,
+      "verified_time": "11:43:00",
+      "verified_timestamp": 1784958180.7325354,
+      "predicted_value": 5040.0,
+      "actual_value": 5245.0,
+      "absolute_error": 205.0,
+      "percentage_error": 3.91,
+      "accuracy": 96.09
+    },
+    {
+      "forecast_number": 179,
+      "forecast_time": "11:43:00",
+      "forecast_timestamp": 1784958180.7434065,
+      "verified_time": "11:43:02",
+      "verified_timestamp": 1784958182.9192767,
+      "predicted_value": 5040.0,
+      "actual_value": 3889.0,
+      "absolute_error": 1151.0,
+      "percentage_error": 29.6,
+      "accuracy": 70.4
+    },
+    {
+      "forecast_number": 180,
+      "forecast_time": "11:43:02",
+      "forecast_timestamp": 1784958182.9309666,
+      "verified_time": "11:43:05",
+      "verified_timestamp": 1784958185.3327417,
+      "predicted_value": 5040.0,
+      "actual_value": 4243.0,
+      "absolute_error": 797.0,
+      "percentage_error": 18.78,
+      "accuracy": 81.22
+    },
+    {
+      "forecast_number": 181,
+      "forecast_time": "11:43:05",
+      "forecast_timestamp": 1784958185.3704436,
+      "verified_time": "11:43:07",
+      "verified_timestamp": 1784958187.8847098,
+      "predicted_value": 5184.0,
+      "actual_value": 6143.0,
+      "absolute_error": 959.0,
+      "percentage_error": 15.61,
+      "accuracy": 84.39
+    },
+    {
+      "forecast_number": 182,
+      "forecast_time": "11:43:07",
+      "forecast_timestamp": 1784958187.8951924,
+      "verified_time": "11:43:10",
+      "verified_timestamp": 1784958190.3088648,
+      "predicted_value": 4967.0,
+      "actual_value": 4487.0,
+      "absolute_error": 480.0,
+      "percentage_error": 10.7,
+      "accuracy": 89.3
+    },
+    {
+      "forecast_number": 183,
+      "forecast_time": "11:43:10",
+      "forecast_timestamp": 1784958190.3199675,
+      "verified_time": "11:43:12",
+      "verified_timestamp": 1784958192.6820896,
+      "predicted_value": 5040.0,
+      "actual_value": 4522.0,
+      "absolute_error": 518.0,
+      "percentage_error": 11.46,
+      "accuracy": 88.54
+    },
+    {
+      "forecast_number": 184,
+      "forecast_time": "11:43:12",
+      "forecast_timestamp": 1784958192.6937776,
+      "verified_time": "11:43:14",
+      "verified_timestamp": 1784958194.967893,
+      "predicted_value": 5452.0,
+      "actual_value": 5502.0,
+      "absolute_error": 50.0,
+      "percentage_error": 0.91,
+      "accuracy": 99.09
+    },
+    {
+      "forecast_number": 185,
+      "forecast_time": "11:43:14",
+      "forecast_timestamp": 1784958194.9813764,
+      "verified_time": "11:43:17",
+      "verified_timestamp": 1784958197.326136,
+      "predicted_value": 4903.0,
+      "actual_value": 4920.0,
+      "absolute_error": 17.0,
+      "percentage_error": 0.35,
+      "accuracy": 99.65
+    },
+    {
+      "forecast_number": 186,
+      "forecast_time": "11:43:17",
+      "forecast_timestamp": 1784958197.3370018,
+      "verified_time": "11:43:19",
+      "verified_timestamp": 1784958199.6324341,
+      "predicted_value": 5440.0,
+      "actual_value": 4087.0,
+      "absolute_error": 1353.0,
+      "percentage_error": 33.1,
+      "accuracy": 66.9
+    },
+    {
+      "forecast_number": 187,
+      "forecast_time": "11:43:19",
+      "forecast_timestamp": 1784958199.6437652,
+      "verified_time": "11:43:22",
+      "verified_timestamp": 1784958202.101664,
+      "predicted_value": 5296.0,
+      "actual_value": 5901.0,
+      "absolute_error": 605.0,
+      "percentage_error": 10.25,
+      "accuracy": 89.75
+    },
+    {
+      "forecast_number": 188,
+      "forecast_time": "11:43:22",
+      "forecast_timestamp": 1784958202.1140378,
+      "verified_time": "11:43:24",
+      "verified_timestamp": 1784958204.4326148,
+      "predicted_value": 5710.0,
+      "actual_value": 6608.0,
+      "absolute_error": 898.0,
+      "percentage_error": 13.59,
+      "accuracy": 86.41
+    },
+    {
+      "forecast_number": 189,
+      "forecast_time": "11:43:24",
+      "forecast_timestamp": 1784958204.4432929,
+      "verified_time": "11:43:26",
+      "verified_timestamp": 1784958206.7711854,
+      "predicted_value": 5712.0,
+      "actual_value": 6110.0,
+      "absolute_error": 398.0,
+      "percentage_error": 6.51,
+      "accuracy": 93.49
+    },
+    {
+      "forecast_number": 190,
+      "forecast_time": "11:43:26",
+      "forecast_timestamp": 1784958206.785406,
+      "verified_time": "11:43:29",
+      "verified_timestamp": 1784958209.037743,
+      "predicted_value": 6314.0,
+      "actual_value": 4184.0,
+      "absolute_error": 2130.0,
+      "percentage_error": 50.91,
+      "accuracy": 49.09
+    },
+    {
+      "forecast_number": 191,
+      "forecast_time": "11:43:29",
+      "forecast_timestamp": 1784958209.0494843,
+      "verified_time": "11:43:31",
+      "verified_timestamp": 1784958211.4277725,
+      "predicted_value": 5646.0,
+      "actual_value": 6407.0,
+      "absolute_error": 761.0,
+      "percentage_error": 11.88,
+      "accuracy": 88.12
+    },
+    {
+      "forecast_number": 192,
+      "forecast_time": "11:43:31",
+      "forecast_timestamp": 1784958211.4397752,
+      "verified_time": "11:43:33",
+      "verified_timestamp": 1784958213.73713,
+      "predicted_value": 6122.0,
+      "actual_value": 6419.0,
+      "absolute_error": 297.0,
+      "percentage_error": 4.63,
+      "accuracy": 95.37
+    },
+    {
+      "forecast_number": 193,
+      "forecast_time": "11:43:33",
+      "forecast_timestamp": 1784958213.7489643,
+      "verified_time": "11:43:36",
+      "verified_timestamp": 1784958216.1227984,
+      "predicted_value": 6058.0,
+      "actual_value": 6568.0,
+      "absolute_error": 510.0,
+      "percentage_error": 7.76,
+      "accuracy": 92.24
+    },
+    {
+      "forecast_number": 194,
+      "forecast_time": "11:43:36",
+      "forecast_timestamp": 1784958216.1348805,
+      "verified_time": "11:43:38",
+      "verified_timestamp": 1784958218.5419223,
+      "predicted_value": 6380.0,
+      "actual_value": 6097.0,
+      "absolute_error": 283.0,
+      "percentage_error": 4.64,
+      "accuracy": 95.36
+    },
+    {
+      "forecast_number": 195,
+      "forecast_time": "11:43:38",
+      "forecast_timestamp": 1784958218.554594,
+      "verified_time": "11:43:40",
+      "verified_timestamp": 1784958220.81857,
+      "predicted_value": 6358.0,
+      "actual_value": 4529.0,
+      "absolute_error": 1829.0,
+      "percentage_error": 40.38,
+      "accuracy": 59.62
+    },
+    {
+      "forecast_number": 196,
+      "forecast_time": "11:43:40",
+      "forecast_timestamp": 1784958220.8434079,
+      "verified_time": "11:43:42",
+      "verified_timestamp": 1784958222.9246664,
+      "predicted_value": 5690.0,
+      "actual_value": 4626.0,
+      "absolute_error": 1064.0,
+      "percentage_error": 23.0,
+      "accuracy": 77.0
+    },
+    {
+      "forecast_number": 197,
+      "forecast_time": "11:43:42",
+      "forecast_timestamp": 1784958222.9409475,
+      "verified_time": "11:43:45",
+      "verified_timestamp": 1784958225.1465335,
+      "predicted_value": 6314.0,
+      "actual_value": 4794.0,
+      "absolute_error": 1520.0,
+      "percentage_error": 31.71,
+      "accuracy": 68.29
+    },
+    {
+      "forecast_number": 198,
+      "forecast_time": "11:43:45",
+      "forecast_timestamp": 1784958225.1582878,
+      "verified_time": "11:43:47",
+      "verified_timestamp": 1784958227.2792497,
+      "predicted_value": 6314.0,
+      "actual_value": 5987.0,
+      "absolute_error": 327.0,
+      "percentage_error": 5.46,
+      "accuracy": 94.54
+    },
+    {
+      "forecast_number": 199,
+      "forecast_time": "11:43:47",
+      "forecast_timestamp": 1784958227.2930844,
+      "verified_time": "11:43:49",
+      "verified_timestamp": 1784958229.5206864,
+      "predicted_value": 6102.0,
+      "actual_value": 4587.0,
+      "absolute_error": 1515.0,
+      "percentage_error": 33.03,
+      "accuracy": 66.97
+    },
+    {
+      "forecast_number": 200,
+      "forecast_time": "11:43:49",
+      "forecast_timestamp": 1784958229.544228,
+      "verified_time": "11:43:51",
+      "verified_timestamp": 1784958231.928111,
+      "predicted_value": 6358.0,
+      "actual_value": 6443.0,
+      "absolute_error": 85.0,
+      "percentage_error": 1.32,
+      "accuracy": 98.68
+    },
+    {
+      "forecast_number": 201,
+      "forecast_time": "11:43:51",
+      "forecast_timestamp": 1784958231.9413483,
+      "verified_time": "11:43:54",
+      "verified_timestamp": 1784958234.1115959,
+      "predicted_value": 6122.0,
+      "actual_value": 5373.0,
+      "absolute_error": 749.0,
+      "percentage_error": 13.94,
+      "accuracy": 86.06
+    },
+    {
+      "forecast_number": 202,
+      "forecast_time": "11:43:54",
+      "forecast_timestamp": 1784958234.1309342,
+      "verified_time": "11:43:56",
+      "verified_timestamp": 1784958236.3559318,
+      "predicted_value": 5690.0,
+      "actual_value": 6504.0,
+      "absolute_error": 814.0,
+      "percentage_error": 12.52,
+      "accuracy": 87.48
+    },
+    {
+      "forecast_number": 203,
+      "forecast_time": "11:43:56",
+      "forecast_timestamp": 1784958236.375202,
+      "verified_time": "11:43:58",
+      "verified_timestamp": 1784958238.5721693,
+      "predicted_value": 6314.0,
+      "actual_value": 6910.0,
+      "absolute_error": 596.0,
+      "percentage_error": 8.63,
+      "accuracy": 91.37
+    },
+    {
+      "forecast_number": 204,
+      "forecast_time": "11:43:58",
+      "forecast_timestamp": 1784958238.584554,
+      "verified_time": "11:44:00",
+      "verified_timestamp": 1784958240.788431,
+      "predicted_value": 6380.0,
+      "actual_value": 4921.0,
+      "absolute_error": 1459.0,
+      "percentage_error": 29.65,
+      "accuracy": 70.35
+    },
+    {
+      "forecast_number": 205,
+      "forecast_time": "11:44:00",
+      "forecast_timestamp": 1784958240.806801,
+      "verified_time": "11:44:03",
+      "verified_timestamp": 1784958243.131995,
+      "predicted_value": 6058.0,
+      "actual_value": 5340.0,
+      "absolute_error": 718.0,
+      "percentage_error": 13.45,
+      "accuracy": 86.55
+    },
+    {
+      "forecast_number": 206,
+      "forecast_time": "11:44:03",
+      "forecast_timestamp": 1784958243.1509626,
+      "verified_time": "11:44:05",
+      "verified_timestamp": 1784958245.446951,
+      "predicted_value": 6045.0,
+      "actual_value": 6437.0,
+      "absolute_error": 392.0,
+      "percentage_error": 6.09,
+      "accuracy": 93.91
+    },
+    {
+      "forecast_number": 207,
+      "forecast_time": "11:44:05",
+      "forecast_timestamp": 1784958245.461967,
+      "verified_time": "11:44:07",
+      "verified_timestamp": 1784958247.7200873,
+      "predicted_value": 6358.0,
+      "actual_value": 4754.0,
+      "absolute_error": 1604.0,
+      "percentage_error": 33.74,
+      "accuracy": 66.26
+    },
+    {
+      "forecast_number": 208,
+      "forecast_time": "11:44:07",
+      "forecast_timestamp": 1784958247.7311227,
+      "verified_time": "11:44:10",
+      "verified_timestamp": 1784958250.0767024,
+      "predicted_value": 6358.0,
+      "actual_value": 4637.0,
+      "absolute_error": 1721.0,
+      "percentage_error": 37.11,
+      "accuracy": 62.89
+    },
+    {
+      "forecast_number": 209,
+      "forecast_time": "11:44:10",
+      "forecast_timestamp": 1784958250.0914564,
+      "verified_time": "11:44:12",
+      "verified_timestamp": 1784958252.3321931,
+      "predicted_value": 6045.0,
+      "actual_value": 6247.0,
+      "absolute_error": 202.0,
+      "percentage_error": 3.23,
+      "accuracy": 96.77
+    },
+    {
+      "forecast_number": 210,
+      "forecast_time": "11:44:12",
+      "forecast_timestamp": 1784958252.348336,
+      "verified_time": "11:44:14",
+      "verified_timestamp": 1784958254.5705333,
+      "predicted_value": 6378.0,
+      "actual_value": 6608.0,
+      "absolute_error": 230.0,
+      "percentage_error": 3.48,
+      "accuracy": 96.52
+    },
+    {
+      "forecast_number": 211,
+      "forecast_time": "11:44:14",
+      "forecast_timestamp": 1784958254.5809474,
+      "verified_time": "11:44:16",
+      "verified_timestamp": 1784958256.8877156,
+      "predicted_value": 6112.0,
+      "actual_value": 4592.0,
+      "absolute_error": 1520.0,
+      "percentage_error": 33.1,
+      "accuracy": 66.9
+    },
+    {
+      "forecast_number": 212,
+      "forecast_time": "11:44:16",
+      "forecast_timestamp": 1784958256.8981013,
+      "verified_time": "11:44:19",
+      "verified_timestamp": 1784958259.1267955,
+      "predicted_value": 6358.0,
+      "actual_value": 6735.0,
+      "absolute_error": 377.0,
+      "percentage_error": 5.6,
+      "accuracy": 94.4
+    },
+    {
+      "forecast_number": 213,
+      "forecast_time": "11:44:19",
+      "forecast_timestamp": 1784958259.1428573,
+      "verified_time": "11:44:21",
+      "verified_timestamp": 1784958261.5537682,
+      "predicted_value": 6444.0,
+      "actual_value": 5460.0,
+      "absolute_error": 984.0,
+      "percentage_error": 18.02,
+      "accuracy": 81.98
+    },
+    {
+      "forecast_number": 214,
+      "forecast_time": "11:44:21",
+      "forecast_timestamp": 1784958261.5648162,
+      "verified_time": "11:44:23",
+      "verified_timestamp": 1784958263.8622143,
+      "predicted_value": 6296.0,
+      "actual_value": 5380.0,
+      "absolute_error": 916.0,
+      "percentage_error": 17.03,
+      "accuracy": 82.97
+    },
+    {
+      "forecast_number": 215,
+      "forecast_time": "11:44:23",
+      "forecast_timestamp": 1784958263.87906,
+      "verified_time": "11:44:26",
+      "verified_timestamp": 1784958266.3286684,
+      "predicted_value": 6552.0,
+      "actual_value": 5940.0,
+      "absolute_error": 612.0,
+      "percentage_error": 10.3,
+      "accuracy": 89.7
+    },
+    {
+      "forecast_number": 216,
+      "forecast_time": "11:44:26",
+      "forecast_timestamp": 1784958266.3423595,
+      "verified_time": "11:44:28",
+      "verified_timestamp": 1784958268.8397372,
+      "predicted_value": 6552.0,
+      "actual_value": 4733.0,
+      "absolute_error": 1819.0,
+      "percentage_error": 38.43,
+      "accuracy": 61.57
+    },
+    {
+      "forecast_number": 217,
+      "forecast_time": "11:44:28",
+      "forecast_timestamp": 1784958268.8568969,
+      "verified_time": "11:44:31",
+      "verified_timestamp": 1784958271.2137232,
+      "predicted_value": 6596.0,
+      "actual_value": 6434.0,
+      "absolute_error": 162.0,
+      "percentage_error": 2.52,
+      "accuracy": 97.48
+    },
+    {
+      "forecast_number": 218,
+      "forecast_time": "11:44:31",
+      "forecast_timestamp": 1784958271.2362454,
+      "verified_time": "11:44:33",
+      "verified_timestamp": 1784958273.6251945,
+      "predicted_value": 6660.0,
+      "actual_value": 6028.0,
+      "absolute_error": 632.0,
+      "percentage_error": 10.48,
+      "accuracy": 89.52
+    },
+    {
+      "forecast_number": 219,
+      "forecast_time": "11:44:33",
+      "forecast_timestamp": 1784958273.645089,
+      "verified_time": "11:44:35",
+      "verified_timestamp": 1784958275.9644997,
+      "predicted_value": 6328.0,
+      "actual_value": 7312.0,
+      "absolute_error": 984.0,
+      "percentage_error": 13.46,
+      "accuracy": 86.54
+    },
+    {
+      "forecast_number": 220,
+      "forecast_time": "11:44:35",
+      "forecast_timestamp": 1784958275.9800057,
+      "verified_time": "11:44:38",
+      "verified_timestamp": 1784958278.2401264,
+      "predicted_value": 6663.0,
+      "actual_value": 4732.0,
+      "absolute_error": 1931.0,
+      "percentage_error": 40.81,
+      "accuracy": 59.19
+    },
+    {
+      "forecast_number": 221,
+      "forecast_time": "11:44:38",
+      "forecast_timestamp": 1784958278.257213,
+      "verified_time": "11:44:40",
+      "verified_timestamp": 1784958280.600701,
+      "predicted_value": 6749.0,
+      "actual_value": 6702.0,
+      "absolute_error": 47.0,
+      "percentage_error": 0.7,
+      "accuracy": 99.3
+    },
+    {
+      "forecast_number": 222,
+      "forecast_time": "11:44:40",
+      "forecast_timestamp": 1784958280.6118224,
+      "verified_time": "11:44:42",
+      "verified_timestamp": 1784958282.8182154,
+      "predicted_value": 6682.0,
+      "actual_value": 5294.0,
+      "absolute_error": 1388.0,
+      "percentage_error": 26.22,
+      "accuracy": 73.78
+    },
+    {
+      "forecast_number": 223,
+      "forecast_time": "11:44:42",
+      "forecast_timestamp": 1784958282.8300192,
+      "verified_time": "11:44:45",
+      "verified_timestamp": 1784958285.128767,
+      "predicted_value": 6283.0,
+      "actual_value": 4993.0,
+      "absolute_error": 1290.0,
+      "percentage_error": 25.84,
+      "accuracy": 74.16
+    },
+    {
+      "forecast_number": 224,
+      "forecast_time": "11:44:45",
+      "forecast_timestamp": 1784958285.142354,
+      "verified_time": "11:44:47",
+      "verified_timestamp": 1784958287.629373,
+      "predicted_value": 6596.0,
+      "actual_value": 5630.0,
+      "absolute_error": 966.0,
+      "percentage_error": 17.16,
+      "accuracy": 82.84
+    },
+    {
+      "forecast_number": 225,
+      "forecast_time": "11:44:47",
+      "forecast_timestamp": 1784958287.6403012,
+      "verified_time": "11:44:49",
+      "verified_timestamp": 1784958289.9179654,
+      "predicted_value": 6596.0,
+      "actual_value": 5936.0,
+      "absolute_error": 660.0,
+      "percentage_error": 11.12,
+      "accuracy": 88.88
+    },
+    {
+      "forecast_number": 226,
+      "forecast_time": "11:44:49",
+      "forecast_timestamp": 1784958289.9304783,
+      "verified_time": "11:44:52",
+      "verified_timestamp": 1784958292.1129136,
+      "predicted_value": 6552.0,
+      "actual_value": 5450.0,
+      "absolute_error": 1102.0,
+      "percentage_error": 20.22,
+      "accuracy": 79.78
+    },
+    {
+      "forecast_number": 227,
+      "forecast_time": "11:44:52",
+      "forecast_timestamp": 1784958292.128589,
+      "verified_time": "11:44:54",
+      "verified_timestamp": 1784958294.5074513,
+      "predicted_value": 6552.0,
+      "actual_value": 4905.0,
+      "absolute_error": 1647.0,
+      "percentage_error": 33.58,
+      "accuracy": 66.42
+    },
+    {
+      "forecast_number": 228,
+      "forecast_time": "11:44:54",
+      "forecast_timestamp": 1784958294.5195756,
+      "verified_time": "11:44:56",
+      "verified_timestamp": 1784958296.8111527,
+      "predicted_value": 6596.0,
+      "actual_value": 6055.0,
+      "absolute_error": 541.0,
+      "percentage_error": 8.93,
+      "accuracy": 91.07
+    },
+    {
+      "forecast_number": 229,
+      "forecast_time": "11:44:56",
+      "forecast_timestamp": 1784958296.8223689,
+      "verified_time": "11:44:59",
+      "verified_timestamp": 1784958299.0617394,
+      "predicted_value": 6283.0,
+      "actual_value": 6951.0,
+      "absolute_error": 668.0,
+      "percentage_error": 9.61,
+      "accuracy": 90.39
+    },
+    {
+      "forecast_number": 230,
+      "forecast_time": "11:44:59",
+      "forecast_timestamp": 1784958299.0729368,
+      "verified_time": "11:45:01",
+      "verified_timestamp": 1784958301.3699322,
+      "predicted_value": 6618.0,
+      "actual_value": 4878.0,
+      "absolute_error": 1740.0,
+      "percentage_error": 35.67,
+      "accuracy": 64.33
+    },
+    {
+      "forecast_number": 231,
+      "forecast_time": "11:45:01",
+      "forecast_timestamp": 1784958301.3830547,
+      "verified_time": "11:45:03",
+      "verified_timestamp": 1784958303.6873062,
+      "predicted_value": 6596.0,
+      "actual_value": 7953.0,
+      "absolute_error": 1357.0,
+      "percentage_error": 17.06,
+      "accuracy": 82.94
+    },
+    {
+      "forecast_number": 232,
+      "forecast_time": "11:45:03",
+      "forecast_timestamp": 1784958303.6979148,
+      "verified_time": "11:45:06",
+      "verified_timestamp": 1784958306.111441,
+      "predicted_value": 6846.0,
+      "actual_value": 6355.0,
+      "absolute_error": 491.0,
+      "percentage_error": 7.73,
+      "accuracy": 92.27
+    },
+    {
+      "forecast_number": 233,
+      "forecast_time": "11:45:06",
+      "forecast_timestamp": 1784958306.142898,
+      "verified_time": "11:45:08",
+      "verified_timestamp": 1784958308.416952,
+      "predicted_value": 7216.0,
+      "actual_value": 7483.0,
+      "absolute_error": 267.0,
+      "percentage_error": 3.57,
+      "accuracy": 96.43
+    },
+    {
+      "forecast_number": 234,
+      "forecast_time": "11:45:08",
+      "forecast_timestamp": 1784958308.4267566,
+      "verified_time": "11:45:10",
+      "verified_timestamp": 1784958310.699698,
+      "predicted_value": 6663.0,
+      "actual_value": 8053.0,
+      "absolute_error": 1390.0,
+      "percentage_error": 17.26,
+      "accuracy": 82.74
+    },
+    {
+      "forecast_number": 235,
+      "forecast_time": "11:45:10",
+      "forecast_timestamp": 1784958310.7103386,
+      "verified_time": "11:45:12",
+      "verified_timestamp": 1784958312.9759367,
+      "predicted_value": 6772.0,
+      "actual_value": 6074.0,
+      "absolute_error": 698.0,
+      "percentage_error": 11.49,
+      "accuracy": 88.51
+    },
+    {
+      "forecast_number": 236,
+      "forecast_time": "11:45:12",
+      "forecast_timestamp": 1784958312.9858456,
+      "verified_time": "11:45:15",
+      "verified_timestamp": 1784958315.3016937,
+      "predicted_value": 6881.0,
+      "actual_value": 5669.0,
+      "absolute_error": 1212.0,
+      "percentage_error": 21.38,
+      "accuracy": 78.62
+    },
+    {
+      "forecast_number": 237,
+      "forecast_time": "11:45:15",
+      "forecast_timestamp": 1784958315.3151667,
+      "verified_time": "11:45:17",
+      "verified_timestamp": 1784958317.348976,
+      "predicted_value": 6728.0,
+      "actual_value": 6672.0,
+      "absolute_error": 56.0,
+      "percentage_error": 0.84,
+      "accuracy": 99.16
+    },
+    {
+      "forecast_number": 238,
+      "forecast_time": "11:45:17",
+      "forecast_timestamp": 1784958317.365411,
+      "verified_time": "11:45:19",
+      "verified_timestamp": 1784958319.4116504,
+      "predicted_value": 6618.0,
+      "actual_value": 5781.0,
+      "absolute_error": 837.0,
+      "percentage_error": 14.48,
+      "accuracy": 85.52
+    },
+    {
+      "forecast_number": 239,
+      "forecast_time": "11:45:19",
+      "forecast_timestamp": 1784958319.4228141,
+      "verified_time": "11:45:21",
+      "verified_timestamp": 1784958321.4047678,
+      "predicted_value": 6772.0,
+      "actual_value": 6898.0,
+      "absolute_error": 126.0,
+      "percentage_error": 1.83,
+      "accuracy": 98.17
+    },
+    {
+      "forecast_number": 240,
+      "forecast_time": "11:45:21",
+      "forecast_timestamp": 1784958321.4175258,
+      "verified_time": "11:45:23",
+      "verified_timestamp": 1784958323.9945893,
+      "predicted_value": 6663.0,
+      "actual_value": 7767.0,
+      "absolute_error": 1104.0,
+      "percentage_error": 14.21,
+      "accuracy": 85.79
+    }
+  ],
+  "forecast_total_scored": 240,
+  "forecast_trust_status": "TRUSTED",
+  "autonomy_level": "AUTONOMOUS_MODE",
+  "predictive_ops_enabled": true,
+  "blocked_scaling_actions": [
+    {
+      "time": "11:31:21",
+      "timestamp": 1784957481.1212795,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 18s after the previous Scale Up operation.",
+      "remaining_seconds": 17.6
+    },
+    {
+      "time": "11:31:23",
+      "timestamp": 1784957483.621066,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 15s after the previous Scale Up operation.",
+      "remaining_seconds": 15.1
+    },
+    {
+      "time": "11:31:28",
+      "timestamp": 1784957488.0959418,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 11s after the previous Scale Up operation.",
+      "remaining_seconds": 10.62
+    },
+    {
+      "time": "11:31:30",
+      "timestamp": 1784957490.3397841,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 40.23%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:31:37",
+      "timestamp": 1784957497.2088923,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 2s after the previous Scale Up operation.",
+      "remaining_seconds": 1.51
+    },
+    {
+      "time": "11:31:46",
+      "timestamp": 1784957506.4616787,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 18s after the previous Scale Up operation.",
+      "remaining_seconds": 17.78
+    },
+    {
+      "time": "11:31:48",
+      "timestamp": 1784957508.7432206,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 67.27%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:31:51",
+      "timestamp": 1784957511.0301273,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 69.00%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:31:55",
+      "timestamp": 1784957515.5631804,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 72.39%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:31:57",
+      "timestamp": 1784957517.7504685,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 74.96%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:32:00",
+      "timestamp": 1784957520.063884,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 4s after the previous Scale Up operation.",
+      "remaining_seconds": 4.17
+    },
+    {
+      "time": "11:32:04",
+      "timestamp": 1784957524.413868,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 80.69%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:32:06",
+      "timestamp": 1784957526.6902847,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 79.73%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:32:08",
+      "timestamp": 1784957528.9160168,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 79.89%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:32:15",
+      "timestamp": 1784957535.7790682,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Forecast Trust Gate",
+      "reason": "Predictive Scale Up blocked because rolling forecast accuracy is 76.97%, below the 85% trust threshold.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:32:47",
+      "timestamp": 1784957567.8189833,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 17s after the previous Scale Up operation.",
+      "remaining_seconds": 17.49
+    },
+    {
+      "time": "11:32:55",
+      "timestamp": 1784957575.0282059,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 10s after the previous Scale Up operation.",
+      "remaining_seconds": 10.28
+    },
+    {
+      "time": "11:32:59",
+      "timestamp": 1784957579.7009847,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 6s after the previous Scale Up operation.",
+      "remaining_seconds": 5.61
+    },
+    {
+      "time": "11:33:01",
+      "timestamp": 1784957581.9582517,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 3s after the previous Scale Up operation.",
+      "remaining_seconds": 3.35
+    },
+    {
+      "time": "11:33:11",
+      "timestamp": 1784957591.5757923,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 15s after the previous Scale Up operation.",
+      "remaining_seconds": 14.92
+    },
+    {
+      "time": "11:33:14",
+      "timestamp": 1784957594.2175307,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 12s after the previous Scale Up operation.",
+      "remaining_seconds": 12.28
+    },
+    {
+      "time": "11:33:16",
+      "timestamp": 1784957596.9100726,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 10s after the previous Scale Up operation.",
+      "remaining_seconds": 9.58
+    },
+    {
+      "time": "11:33:19",
+      "timestamp": 1784957599.5016894,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 7s after the previous Scale Up operation.",
+      "remaining_seconds": 6.99
+    },
+    {
+      "time": "11:33:22",
+      "timestamp": 1784957602.144582,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Up blocked because the Scaling Guard is active for another 4s after the previous Scale Up operation.",
+      "remaining_seconds": 4.35
+    },
+    {
+      "time": "11:33:41",
+      "timestamp": 1784957621.0765421,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Safety Limit",
+      "reason": "Scale Up blocked because the configured maximum node limit has been reached.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:33:43",
+      "timestamp": 1784957623.1080768,
+      "attempted_action": "Scale Up",
+      "result": "BLOCKED",
+      "block_type": "Safety Limit",
+      "reason": "Scale Up blocked because the configured maximum node limit has been reached.",
+      "remaining_seconds": 0.0
+    },
+    {
+      "time": "11:39:51",
+      "timestamp": 1784957991.3010962,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 10s after the previous Scale Down operation.",
+      "remaining_seconds": 10.27
+    },
+    {
+      "time": "11:39:53",
+      "timestamp": 1784957993.1547236,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 8s after the previous Scale Down operation.",
+      "remaining_seconds": 8.42
+    },
+    {
+      "time": "11:39:55",
+      "timestamp": 1784957995.1319401,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 6s after the previous Scale Down operation.",
+      "remaining_seconds": 6.44
+    },
+    {
+      "time": "11:39:57",
+      "timestamp": 1784957997.2152283,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 4s after the previous Scale Down operation.",
+      "remaining_seconds": 4.36
+    },
+    {
+      "time": "11:39:59",
+      "timestamp": 1784957999.1361728,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 2s after the previous Scale Down operation.",
+      "remaining_seconds": 2.44
+    },
+    {
+      "time": "11:40:00",
+      "timestamp": 1784958000.9905884,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation.",
+      "remaining_seconds": 0.58
+    },
+    {
+      "time": "11:40:13",
+      "timestamp": 1784958013.1133785,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 10s after the previous Scale Down operation.",
+      "remaining_seconds": 9.84
+    },
+    {
+      "time": "11:40:15",
+      "timestamp": 1784958015.6191542,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 7s after the previous Scale Down operation.",
+      "remaining_seconds": 7.34
+    },
+    {
+      "time": "11:40:18",
+      "timestamp": 1784958018.1822612,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 5s after the previous Scale Down operation.",
+      "remaining_seconds": 4.77
+    },
+    {
+      "time": "11:40:20",
+      "timestamp": 1784958020.7611258,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 2s after the previous Scale Down operation.",
+      "remaining_seconds": 2.19
+    },
+    {
+      "time": "11:40:40",
+      "timestamp": 1784958040.1393623,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 3s after the previous Scale Down operation.",
+      "remaining_seconds": 3.12
+    },
+    {
+      "time": "11:40:42",
+      "timestamp": 1784958042.374952,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation.",
+      "remaining_seconds": 0.88
+    },
+    {
+      "time": "11:40:56",
+      "timestamp": 1784958056.6448762,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 8s after the previous Scale Down operation.",
+      "remaining_seconds": 8.22
+    },
+    {
+      "time": "11:40:58",
+      "timestamp": 1784958058.8589592,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 6s after the previous Scale Down operation.",
+      "remaining_seconds": 6.0
+    },
+    {
+      "time": "11:41:01",
+      "timestamp": 1784958061.3152575,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 4s after the previous Scale Down operation.",
+      "remaining_seconds": 3.54
+    },
+    {
+      "time": "11:41:03",
+      "timestamp": 1784958063.600235,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation.",
+      "remaining_seconds": 1.26
+    },
+    {
+      "time": "11:41:24",
+      "timestamp": 1784958084.8552792,
+      "attempted_action": "Scale Down",
+      "result": "BLOCKED",
+      "block_type": "Scaling Guard",
+      "reason": "Scale Down blocked because the Scaling Guard is active for another 1s after the previous Scale Down operation.",
+      "remaining_seconds": 1.03
+    }
+  ],
+  "last_scale_action": "scale_up",
+  "last_scale_action_time": 1784958276.3425813,
+  "current_action_reason": "Maintain Capacity because current demand and cluster health remain within safe operating limits."
 }

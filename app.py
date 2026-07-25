@@ -23,6 +23,12 @@ from dashboard import (  # noqa: E402
     render_sidebar,
     render_simulation_controls,
 )
+from forecast_scorecard_guard import (  # noqa: E402
+    evaluate_forecast_trust,
+    get_forecast_guard_summary,
+    score_pending_forecast,
+    store_pending_forecast,
+)
 from models import (  # noqa: E402
     detect_anomaly,
     evaluate_risk,
@@ -47,6 +53,11 @@ render_simulation_controls(st.session_state)
 workload_model, workload_features = train_workload_model()
 metrics = simulate_workload(st.session_state)
 
+# Score forecast N-1 against the newly arrived real request-rate reading.
+# This happens before forecast N is created, preventing same-reading scoring.
+score_pending_forecast(st.session_state, float(metrics["request_rate"]))
+evaluate_forecast_trust(st.session_state)
+
 apply_pending_node_failure(st.session_state)
 st.session_state["cluster_nodes"] = refresh_heartbeats(
     st.session_state["cluster_nodes"]
@@ -59,6 +70,13 @@ prediction = predict_workload(
     workload_model,
     workload_features,
 )
+
+# Forecast N is now stored specifically for the next real reading.
+store_pending_forecast(
+    st.session_state,
+    prediction["predicted_request_rate"],
+)
+
 anomaly = detect_anomaly(
     prediction["previous_data"],
     prediction["current_reading"],
@@ -75,7 +93,13 @@ scaling = run_guarded_autoscaling(
     prediction["predicted_request_rate"],
     risk["risk_level"],
     anomaly["anomaly_detected"],
+    current_request_rate=float(metrics["request_rate"]),
+    cpu_usage=float(metrics["cpu_usage"]),
+    memory_usage=float(metrics["memory_usage"]),
+    response_time=float(metrics["response_time"]),
 )
+
+forecast_summary = get_forecast_guard_summary(st.session_state)
 
 current_reading = prediction["current_reading"]
 current_reading.update(
@@ -91,6 +115,13 @@ current_reading.update(
         "Average Node CPU": round(scaling["after_avg_cpu"], 2),
         "Scaling Action": scaling["scale_action"],
         "Transaction Status": scaling["transaction_status"],
+        "Forecast Trust": forecast_summary["trust_status"],
+        "AI Autonomy": forecast_summary["autonomy_level"],
+        "Predictive Ops": (
+            "ON" if forecast_summary["predictive_ops_enabled"] else "ADVISORY"
+        ),
+        "Forecast Accuracy": forecast_summary["rolling_accuracy"],
+        "Action Reason": scaling["action_reason"],
     }
 )
 append_history(st.session_state, current_reading)
